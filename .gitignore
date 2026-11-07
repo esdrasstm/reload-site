@@ -2,3 +2,7 @@
 preview.html
 .claude/
 _src/
+
+# Prospecção (dados pessoais) e chaves locais
+prospeccao/
+.env.local
