@@ -494,6 +494,39 @@ ${urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</
 );
 console.log(`sitemap.xml: ${urls.length} endereços`);
 
+// llms.txt (llmstxt.org): resumo em Markdown para assistentes de IA
+// (ChatGPT, Claude, Perplexity…) entenderem quem é a Reload e onde está cada
+// coisa. Só fatos do próprio site: nada de preço, prazo ou resultado.
+const llms = `# Reload Estúdios
+
+> Agência criativa em Brasília (DF) que cria sites institucionais, landing pages, identidade visual e design para redes sociais, e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
+
+- Site: ${SITE}/
+- Cidade: Brasília, DF, Brasil (atende todo o Brasil)
+- Contato: WhatsApp +55 61 98358-6190 (https://wa.me/5561983586190), segunda a sexta, das 9h às 18h
+- Orçamento: personalizado, enviado em até 24h pelo formulário do site ou pelo WhatsApp
+- Instagram: https://instagram.com/reloadestudio
+- Perfil no Google: ${PERFIL_GOOGLE}
+
+## Serviços
+
+${SERVICOS.map((s) => `- [${s.rotulo}](${SITE}/${s.slug}/): ${s.description}`).join("\n")}
+
+## Projetos
+
+${Object.values(PROJETOS).map((p) => `- ${p.nome} (${p.chip}): ${p.texto}${p.link ? ` ${p.link}` : ""}`).join("\n")}
+
+## Perguntas frequentes
+
+${[...new Map([...SERVICOS.flatMap((s) => s.faq), FAQ_LOCAL].map((f) => [f.q, f])).values()].map((f) => `- **${f.q}** ${f.a}`).join("\n")}
+
+## Blog
+
+${PUBLICADOS.map((p) => `- [${p.titulo}](${urlPost(p)}): ${p.descricao}`).join("\n")}
+`;
+writeFileSync(join(ROOT, "llms.txt"), llms);
+console.log("llms.txt atualizado");
+
 // O rodapé da home recebe a mesma lista de serviços (entre os marcadores).
 const homePath = join(ROOT, "index.html");
 const home = readFileSync(homePath, "utf8");

@@ -21,7 +21,7 @@ node scripts/build-pages.mjs
 node scripts/check-seo.mjs
 ```
 
-O primeiro recria as páginas de serviço, o blog, o feed RSS (`blog/feed.xml`), o `sitemap.xml` e a lista do rodapé da home. O segundo confere títulos, descrições, H1, canonical, dados estruturados, FAQ e links de todas as páginas.
+O primeiro recria as páginas de serviço, o blog, o feed RSS (`blog/feed.xml`), o `sitemap.xml`, o `llms.txt` (resumo da Reload para assistentes de IA) e a lista do rodapé da home. O segundo confere títulos, descrições, H1, canonical, dados estruturados, FAQ e links de todas as páginas.
 
 ## SEO
 
