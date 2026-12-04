@@ -6,3 +6,7 @@ _src/
 # Prospecção (dados pessoais) e chaves locais
 prospeccao/
 .env.local
+pecas/
+
+# Anotações do projeto para o Claude (o repo é público e o Pages serviria o arquivo)
+CLAUDE.md
