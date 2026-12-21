@@ -1,6 +1,6 @@
 # Reload Estúdios
 
-> Agência criativa em Brasília (DF) que cria sites institucionais, landing pages, identidade visual e design para redes sociais, configura o Google Meu Negócio e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
+> Estúdio de um profissional independente em Brasília (DF), que cria sites institucionais, landing pages, identidade visual e design para redes sociais, configura o Google Meu Negócio e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
 
 - Site: https://reloadestudios.com.br/
 - Cidade: Brasília, DF, Brasil (atende todo o Brasil)
@@ -20,31 +20,31 @@
 
 ## Projetos
 
-- AGI Engenharia (Site institucional): A AGI Engenharia buscava um site que transmitisse solidez e profissionalismo. Reformulamos toda a presença digital da empresa mantendo sua identidade visual e elevando o nível de credibilidade da marca. https://agiengenharia.com.br/
-- Agência Iteração (Identidade visual e site): A Iteração é uma agência de estratégia e marketing. Criamos a identidade visual e o site da marca, com um visual sóbrio que traduz o lema da agência: Nós não adivinhamos. Nós iteramos. https://www.behance.net/gallery/243441573/Agencia-Iteracao
+- AGI Engenharia (Site institucional): A AGI Engenharia buscava um site que transmitisse solidez e profissionalismo. Reformulei toda a presença digital da empresa mantendo sua identidade visual e elevando o nível de credibilidade da marca. https://agiengenharia.com.br/
+- Agência Iteração (Identidade visual e site): A Iteração é uma agência de estratégia e marketing. Criei a identidade visual e o site da marca, com um visual sóbrio que traduz o lema da agência: Nós não adivinhamos. Nós iteramos. https://www.behance.net/gallery/243441573/Agencia-Iteracao
 - Alger (Identidade visual): A Alger trabalha com impressão 3D. A marca nasceu de uma forma geométrica que lembra um cubo em perspectiva e transmite volume, precisão e tecnologia. https://www.behance.net/gallery/235030623/Alger
-- Agendio (Site): O Agendio é uma agenda online para lash designers, designers de sobrancelha e clínicas de estética. Criamos o site com um visual leve e direto, que mostra como as clientes marcam sozinhas pelo link da bio, 24 horas por dia. https://suagendio.com.br/
-- Volum (Landing page): O Volum é um mixer de volume leve para Windows, com uma ilha no topo da tela para música, Pomodoro e lembretes. Criamos a landing page em preto e branco, com o mascote em pixel e uma demonstração que dá para testar na própria página. https://esdrasstm.github.io/Volum/
+- Agendio (Site): O Agendio é uma agenda online para lash designers, designers de sobrancelha e clínicas de estética. Criei o site com um visual leve e direto, que mostra como as clientes marcam sozinhas pelo link da bio, 24 horas por dia. https://suagendio.com.br/
+- Volum (Landing page): O Volum é um mixer de volume leve para Windows, com uma ilha no topo da tela para música, Pomodoro e lembretes. Criei a landing page em preto e branco, com o mascote em pixel e uma demonstração que dá para testar na própria página. https://esdrasstm.github.io/Volum/
 
 ## Perguntas frequentes
 
-- **Quanto custa um site institucional?** Depende do tamanho do projeto. O que muda o valor é a quantidade de páginas, se os textos e as fotos já estão prontos, as funcionalidades e integrações, e se a empresa já tem domínio e hospedagem. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
-- **Vocês cuidam do domínio e da hospedagem?** Sim. Ajudamos a registrar ou apontar o domínio e a colocar o site no ar, e também cuidamos da migração quando você troca de hospedagem.
-- **O site vai aparecer no Google?** Construímos o site com boas práticas de SEO, que ajudam o Google a entender e mostrar as suas páginas. A posição nos resultados também depende do conteúdo e da concorrência do seu mercado.
+- **Quanto custa um site institucional?** Depende do tamanho do projeto. O que muda o valor é a quantidade de páginas, se os textos e as fotos já estão prontos, as funcionalidades e integrações, e se a empresa já tem domínio e hospedagem. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso.
+- **Você cuida do domínio e da hospedagem?** Sim. Ajudo a registrar ou apontar o domínio e a colocar o site no ar, e também cuido da migração quando você troca de hospedagem.
+- **O site vai aparecer no Google?** Construo o site com boas práticas de SEO, que ajudam o Google a entender e mostrar as suas páginas. A posição nos resultados também depende do conteúdo e da concorrência do seu mercado.
 - **Qual a diferença entre landing page e site?** O site apresenta a empresa inteira, com várias páginas. A landing page é uma página só, focada em uma oferta ou campanha e em uma única ação.
-- **Quanto custa uma landing page?** Depende do que a página precisa ter. O que muda o valor é a quantidade de seções, se os textos e as fotos já estão prontos, e as integrações, como formulário, WhatsApp e ferramentas de anúncio. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
-- **Quanto custa uma identidade visual?** Depende do que a sua marca precisa. O que muda o valor é ser uma marca nova ou um redesenho, e quais aplicações entram, como cartão de visita, papelaria e peças para redes sociais. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
+- **Quanto custa uma landing page?** Depende do que a página precisa ter. O que muda o valor é a quantidade de seções, se os textos e as fotos já estão prontos, e as integrações, como formulário, WhatsApp e ferramentas de anúncio. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso.
+- **Quanto custa uma identidade visual?** Depende do que a sua marca precisa. O que muda o valor é ser uma marca nova ou um redesenho, e quais aplicações entram, como cartão de visita, papelaria e peças para redes sociais. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso.
 - **O que está incluído na identidade visual?** Logomarca (o logotipo), paleta de cores, tipografia e as aplicações combinadas no orçamento, como cartão de visita e peças para redes sociais.
-- **Vocês redesenham uma marca que já existe?** Sim. Podemos modernizar a sua marca atual mantendo o que os clientes já reconhecem, ou criar uma nova do zero.
-- **Vocês fazem a gestão das redes sociais?** Nosso foco é o design das peças. Se você precisa de outros serviços para as redes, conte no formulário e combinamos o que faz sentido.
-- **Quais formatos vocês criam?** Posts, carrosséis, stories e capas de destaque, no tamanho certo para cada rede.
+- **Você redesenha uma marca que já existe?** Sim. Posso modernizar a sua marca atual mantendo o que os clientes já reconhecem, ou criar uma nova do zero.
+- **Você faz a gestão das redes sociais?** Meu foco é o design das peças. Se você precisa de outros serviços para as redes, conte no formulário e combinamos o que faz sentido.
+- **Quais formatos você cria?** Posts, carrosséis, stories e capas de destaque, no tamanho certo para cada rede.
 - **O que é o Google Meu Negócio?** É a ficha gratuita da sua empresa no Google, hoje chamada de Perfil da Empresa. Ela aparece na busca e no Google Maps, com telefone, site, horário, fotos e avaliações.
-- **Quanto custa configurar o Google Meu Negócio?** O perfil é gratuito no Google. O nosso serviço é a configuração, e o valor depende de como está o seu perfil hoje e do que precisa ser feito. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
+- **Quanto custa configurar o Google Meu Negócio?** O perfil é gratuito no Google. O meu serviço é a configuração, e o valor depende de como está o seu perfil hoje e do que precisa ser feito. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso.
 - **Minha empresa vai aparecer em primeiro lugar no Google?** Ninguém pode garantir isso. Um perfil completo ajuda o Google a entender e mostrar a sua empresa, mas a posição também depende da distância de quem busca, das avaliações e da concorrência.
 - **Preciso ter um endereço aberto ao público?** Não. Se você atende na casa ou na empresa do cliente, o perfil pode mostrar só a área atendida, sem exibir o endereço.
 - **Por que fazer backup dos e-mails da empresa?** Porque contratos, propostas e conversas com clientes costumam estar só no e-mail. Uma cópia de segurança evita perder esse histórico.
-- **Vocês migram os e-mails quando eu trocar de hospedagem?** Sim. Fazemos o backup e a migração das caixas de e-mail para a nova hospedagem.
-- **Vocês atendem fora de Brasília?** Sim. A Reload fica em Brasília (DF) e atende empresas de todo o Brasil.
+- **Você migra os e-mails quando eu trocar de hospedagem?** Sim. Faço o backup e a migração das caixas de e-mail para a nova hospedagem.
+- **Você atende fora de Brasília?** Sim. A Reload fica em Brasília (DF) e atende empresas de todo o Brasil.
 
 ## Blog
 

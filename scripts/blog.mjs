@@ -66,8 +66,8 @@ export const POSTS = [
 <h2>Antes de criar o logotipo, confira se o nome está livre</h2>
 <p>A ordem que evita retrabalho é simples: escolher o nome, pesquisar no INPI, criar a identidade visual e só então fazer o pedido de registro. Trocar de nome depois de imprimir os cartões, adesivar a fachada e publicar o site sai bem mais caro do que uma pesquisa no começo.</p>
 <p>Aproveite para conferir também o domínio do site, que serve ainda para o <a href="/blog/email-corporativo-dominio-proprio/">e-mail corporativo com domínio próprio</a>, e o nome de usuário nas redes sociais. Nome igual em todos os lugares ajuda o cliente a encontrar você.</p>
-<p>Do lado do design, o logotipo é só uma parte do trabalho. Cores, tipografia e aplicações completam a marca, como explicamos em <a href="/blog/identidade-visual-alem-do-logotipo/">identidade visual: por que ela vai muito além do logotipo</a>.</p>
-<p>Na Reload Estúdios, a nossa parte é a criação: o logotipo e a identidade visual completa, do conceito às aplicações. O pedido no INPI é feito por você ou por um profissional da área, já com a marca pronta em mãos. Conheça o serviço de <a href="/identidade-visual/">identidade visual e criação de logotipo</a>.</p>
+<p>Do lado do design, o logotipo é só uma parte do trabalho. Cores, tipografia e aplicações completam a marca, como explico em <a href="/blog/identidade-visual-alem-do-logotipo/">identidade visual: por que ela vai muito além do logotipo</a>.</p>
+<p>Na Reload Estúdios, a minha parte é a criação: o logotipo e a identidade visual completa, do conceito às aplicações. O pedido no INPI é feito por você ou por um profissional da área, já com a marca pronta em mãos. Conheça o serviço de <a href="/identidade-visual/">identidade visual e criação de logotipo</a>.</p>
 
 <h2>Depois do registro: cuidados para não perder a marca</h2>
 <ul>
@@ -240,7 +240,7 @@ export const POSTS = [
 <p>O Instagram não substitui o site nem o <a href="/blog/perfil-da-empresa-no-google/">Perfil da Empresa no Google</a>. Os três se completam: o Perfil aparece para quem busca no Maps, o site explica tudo com calma e o Instagram mostra a empresa viva no dia a dia.</p>
 
 <h2>Padrão visual: o perfil precisa parecer uma marca</h2>
-<p>Quem visita o perfil vê nove ou doze posts de uma vez. Se cada um tem uma cor, uma fonte e um estilo, a empresa parece improvisada, mesmo que o trabalho seja ótimo. Use as cores, as fontes e os elementos da sua identidade visual em modelos para cada tipo de post. Explicamos isso em detalhes em <a href="/blog/padrao-visual-nas-redes-sociais/">como manter o padrão visual da sua marca nas redes sociais</a>.</p>
+<p>Quem visita o perfil vê nove ou doze posts de uma vez. Se cada um tem uma cor, uma fonte e um estilo, a empresa parece improvisada, mesmo que o trabalho seja ótimo. Use as cores, as fontes e os elementos da sua identidade visual em modelos para cada tipo de post. Explico isso em detalhes em <a href="/blog/padrao-visual-nas-redes-sociais/">como manter o padrão visual da sua marca nas redes sociais</a>.</p>
 
 <h2>Checklist do Instagram para empresas</h2>
 <ul>
@@ -431,7 +431,7 @@ export const POSTS = [
 
 <h2>Vai trocar de hospedagem? Faça o backup dos e-mails antes</h2>
 <p>Contratos, propostas e conversas com clientes costumam estar só no e-mail. Na troca de hospedagem ou de provedor, as caixas precisam ir junto, senão esse histórico se perde. Antes de qualquer mudança, faça uma cópia de segurança e só desative o serviço antigo depois de conferir que tudo chegou ao novo.</p>
-<p>Foi o que fizemos para a AGI Engenharia, junto com o site institucional. Nas palavras do cliente: “Fizeram o backup dos nossos e-mails de forma excepcional para a migração da nossa hospedagem.” Veja como funciona o serviço de <a href="/backup-de-emails-corporativos/">backup e migração de e-mails corporativos</a>.</p>
+<p>Foi o que fiz para a AGI Engenharia, junto com o site institucional. Nas palavras do cliente: “Fizeram o backup dos nossos e-mails de forma excepcional para a migração da nossa hospedagem.” Veja como funciona o serviço de <a href="/backup-de-emails-corporativos/">backup e migração de e-mails corporativos</a>.</p>
 <p>E se o domínio vai estrear junto com um site novo, vale ler também <a href="/blog/site-institucional-ou-landing-page/">site institucional ou landing page: qual a sua empresa precisa</a>.</p>
 
 <h2>Perguntas frequentes</h2>
@@ -483,7 +483,7 @@ export const POSTS = [
 
 <h2>Por onde começar</h2>
 <p>Se a sua empresa ainda não tem presença na internet, o site institucional costuma ser o primeiro passo, porque é ele que sustenta todo o resto. Se você já tem um site e vai investir em anúncios, uma landing page para cada campanha ajuda a aproveitar melhor cada clique.</p>
-<p>Na Reload Estúdios fazemos os dois, sempre no padrão da sua marca. Veja como funciona a <a href="/criacao-de-sites/">criação de sites</a> e a <a href="/landing-page/">criação de landing pages</a>.</p>
+<p>Na Reload Estúdios faço os dois, sempre no padrão da sua marca. Veja como funciona a <a href="/criacao-de-sites/">criação de sites</a> e a <a href="/landing-page/">criação de landing pages</a>.</p>
 `,
   },
   {
@@ -522,7 +522,7 @@ export const POSTS = [
   <li>Quando a empresa cresceu ou mudou de público e a marca ficou para trás.</li>
 </ul>
 <p>Renovar não significa jogar tudo fora. Muitas vezes dá para modernizar a marca mantendo o que os clientes já reconhecem.</p>
-<p>Na Reload Estúdios criamos a identidade visual completa, do logotipo às aplicações. Conheça o serviço de <a href="/identidade-visual/">identidade visual e criação de logotipo</a>.</p>
+<p>Na Reload Estúdios crio a identidade visual completa, do logotipo às aplicações. Conheça o serviço de <a href="/identidade-visual/">identidade visual e criação de logotipo</a>.</p>
 `,
   },
   {
@@ -555,7 +555,7 @@ export const POSTS = [
 
 <h2>O perfil e o site trabalham juntos</h2>
 <p>O perfil leva as pessoas até você, e o site é onde elas conhecem o seu trabalho com calma e decidem pedir um orçamento. Por isso vale ligar um ao outro: o endereço do site no perfil, e o perfil citado no site. Um site rápido, com as informações certas e no mesmo padrão da sua marca, fecha esse caminho.</p>
-<p>Prefere deixar o perfil com a gente? Conheça a <a href="/google-meu-negocio/">configuração do Google Meu Negócio</a>. E se a sua empresa ainda não tem um site à altura dele, veja como funciona a <a href="/criacao-de-sites/">criação de sites</a> da Reload Estúdios.</p>
+<p>Prefere deixar o perfil comigo? Conheça a <a href="/google-meu-negocio/">configuração do Google Meu Negócio</a>. E se a sua empresa ainda não tem um site à altura dele, veja como funciona a <a href="/criacao-de-sites/">criação de sites</a> da Reload Estúdios.</p>
 `,
   },
   {
@@ -587,7 +587,7 @@ export const POSTS = [
 
 <h2>Leve o mesmo padrão para o site</h2>
 <p>Quem gosta do seu perfil vai clicar no link da bio. Se o site tiver outra cara, a sensação de confiança se perde no caminho. Redes, site e anúncios precisam parecer partes da mesma marca, do primeiro post até o pedido de orçamento.</p>
-<p>Na Reload Estúdios criamos posts, carrosséis, stories e capas no padrão da sua marca. Conheça o serviço de <a href="/design-para-redes-sociais/">design para redes sociais</a>.</p>
+<p>Na Reload Estúdios crio posts, carrosséis, stories e capas no padrão da sua marca. Conheça o serviço de <a href="/design-para-redes-sociais/">design para redes sociais</a>.</p>
 `,
   },
 ];

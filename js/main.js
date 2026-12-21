@@ -686,7 +686,7 @@
         _template: "table",
         _captcha: "false",
         _autoresponse:
-          "Olá! Recebemos o seu pedido de orçamento na Reload Estúdios. Vamos responder em até 24h, de segunda a sexta, das 9h às 18h. Se preferir, fale com a gente no WhatsApp: (61) 98358-6190.",
+          "Olá! Recebi o seu pedido de orçamento na Reload Estúdios. Vou responder em até 24h, de segunda a sexta, das 9h às 18h. Se preferir, fale comigo no WhatsApp: (61) 98358-6190.",
       };
 
       button.disabled = true;
@@ -704,20 +704,20 @@
         if (/activat/i.test(json.message || "")) {
           mostra(
             "erro",
-            `O formulário está sendo ativado e o seu pedido não foi entregue. Enquanto isso, fale com a gente pelo <a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>.`,
+            `O formulário está sendo ativado e o seu pedido não foi entregue. Enquanto isso, fale comigo pelo <a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>.`,
           );
           return;
         }
         if (!resposta.ok || String(json.success) !== "true") throw new Error(json.message || `HTTP ${resposta.status}`);
         form.reset();
-        mostra("ok", "Pedido enviado! Enviamos uma confirmação para o seu e-mail e respondemos em até 24h.");
+        mostra("ok", "Pedido enviado! Enviei uma confirmação para o seu e-mail e respondo em até 24h.");
         // só o serviço escolhido: nome, e-mail e mensagem do cliente não vão para a análise
         rastreia("orcamento_enviado", { servico: dados.servico });
       } catch (erro) {
         console.error("Falha no envio do formulário:", erro);
         mostra(
           "erro",
-          `Não foi possível enviar agora. Tente de novo em instantes ou fale com a gente pelo <a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>.`,
+          `Não foi possível enviar agora. Tente de novo em instantes ou fale comigo pelo <a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>.`,
         );
       } finally {
         button.disabled = false;

@@ -162,7 +162,7 @@ function pagina(s) {
       <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">${esc(s.rotulo)}</span></nav>
       <h1 class="hero__title" id="titulo">${marcado(s.h1, s.destaque)}</h1>
       <p class="hero__sub">${esc(s.subtitulo)}</p>
-      <p class="hero__local">${s.h1.includes("Brasília") ? "Atendemos empresas de todo o Brasil" : "Em Brasília (DF) e para todo o Brasil"}</p>
+      <p class="hero__local">${s.h1.includes("Brasília") ? "Atendo empresas de todo o Brasil" : "Em Brasília (DF) e para todo o Brasil"}</p>
       <div class="hero__actions">
         <a class="btn hero__cta" href="/#orcamento">Pedir orçamento em 24h</a>
         <a class="btn btn--light hero__cta" href="https://wa.me/5561983586190" target="_blank" rel="noopener">Chamar no WhatsApp</a>
@@ -208,7 +208,7 @@ ${s.projetos.map(projetoCard).join("\n")}
       <div class="faq__layout">
         <div class="faq__intro">
           <h2 id="duvidas-titulo">Dúvidas sobre <strong>${esc(s.rotuloFrase || s.rotulo.toLowerCase())}</strong></h2>
-          <a class="btn btn--light" href="/#orcamento">Fale com a gente</a>
+          <a class="btn btn--light" href="/#orcamento">Fale comigo</a>
         </div>
         <div class="faq__list">
 ${faqDe(s).map(({ q, a }) => `          <details class="faq__item">
@@ -229,7 +229,7 @@ ${faqDe(s).map(({ q, a }) => `          <details class="faq__item">
         <a class="btn hero__cta" href="/#orcamento">Pedir orçamento</a>
       </div>
       <nav class="also" aria-labelledby="also-titulo">
-        <h2 class="also__title" id="also-titulo">Também fazemos</h2>
+        <h2 class="also__title" id="also-titulo">Também faço</h2>
         <ul>
 ${outros.map((o) => `          <li><a href="/${o.slug}/">${esc(o.rotulo)} <span aria-hidden="true">→</span></a></li>`).join("\n")}
         </ul>
@@ -247,7 +247,7 @@ const FOOTER = `<footer>
     <div class="footer__grid">
       <div class="footer__col">
         <img class="footer__logo" src="/assets/logo.svg" alt="Reload">
-        <p class="footer__about">Agência criativa em Brasília (DF). Criamos logomarcas, sites, landing pages e artes para redes sociais, e cuidamos do backup dos e-mails da sua empresa.</p>
+        <p class="footer__about">Estúdio de um profissional só, em Brasília (DF): você fala direto com quem faz. Crio logomarcas, sites, landing pages e artes para redes sociais, configuro o Google Meu Negócio e cuido do backup dos seus e-mails.</p>
       </div>
       <nav class="footer__col footer__col--services" aria-label="Serviços">
         <h3>SERVIÇOS</h3>
@@ -267,7 +267,7 @@ ${SERVICOS.map((o) => `          <li><a href="/${o.slug}/">${esc(o.rotulo)}</a><
       </div>
       <div class="footer__col footer__col--social">
         <h3>REDES SOCIAIS</h3>
-        <p class="footer__muted">Acompanhe nosso trabalho e fique por dentro das novidades</p>
+        <p class="footer__muted">Acompanhe meu trabalho e fique por dentro das novidades</p>
         <div class="socials">
           <a href="https://wa.me/5561983586190" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="/assets/s-whatsapp.svg" alt=""></a>
           <a href="https://instagram.com/reloadestudio" target="_blank" rel="noopener" aria-label="Instagram"><img src="/assets/s-instagram.svg" alt=""></a>
@@ -323,7 +323,7 @@ function cardPost(p) {
 
 function paginaBlog() {
   const url = `${SITE}/blog/`;
-  const descricao = "Artigos sobre marketing digital, criação de sites, identidade visual e redes sociais, escritos pela equipe da Reload Estúdios.";
+  const descricao = "Artigos sobre marketing digital, criação de sites, identidade visual e redes sociais, escritos pela Reload Estúdios.";
   const schemas = [
     {
       "@context": "https://schema.org",
@@ -501,7 +501,7 @@ console.log(`sitemap.xml: ${urls.length} endereços`);
 // coisa. Só fatos do próprio site: nada de preço, prazo ou resultado.
 const llms = `# Reload Estúdios
 
-> Agência criativa em Brasília (DF) que cria sites institucionais, landing pages, identidade visual e design para redes sociais, configura o Google Meu Negócio e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
+> Estúdio de um profissional independente em Brasília (DF), que cria sites institucionais, landing pages, identidade visual e design para redes sociais, configura o Google Meu Negócio e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
 
 - Site: ${SITE}/
 - Cidade: Brasília, DF, Brasil (atende todo o Brasil)

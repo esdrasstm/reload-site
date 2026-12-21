@@ -7,7 +7,7 @@ export const PROJETOS = {
     nome: "AGI Engenharia",
     chip: "Site institucional",
     texto:
-      "A AGI Engenharia buscava um site que transmitisse solidez e profissionalismo. Reformulamos toda a presença digital da empresa mantendo sua identidade visual e elevando o nível de credibilidade da marca.",
+      "A AGI Engenharia buscava um site que transmitisse solidez e profissionalismo. Reformulei toda a presença digital da empresa mantendo sua identidade visual e elevando o nível de credibilidade da marca.",
     link: "https://agiengenharia.com.br/",
     botao: "Ver o site",
     img: "/assets/projetos/agi-site.jpg",
@@ -19,7 +19,7 @@ export const PROJETOS = {
     nome: "Agência Iteração",
     chip: "Identidade visual e site",
     texto:
-      "A Iteração é uma agência de estratégia e marketing. Criamos a identidade visual e o site da marca, com um visual sóbrio que traduz o lema da agência: Nós não adivinhamos. Nós iteramos.",
+      "A Iteração é uma agência de estratégia e marketing. Criei a identidade visual e o site da marca, com um visual sóbrio que traduz o lema da agência: Nós não adivinhamos. Nós iteramos.",
     link: "https://www.behance.net/gallery/243441573/Agencia-Iteracao",
     botao: "Ver no Behance",
     img: "/assets/projetos/iteracao-site.jpg",
@@ -43,7 +43,7 @@ export const PROJETOS = {
     nome: "Agendio",
     chip: "Site",
     texto:
-      "O Agendio é uma agenda online para lash designers, designers de sobrancelha e clínicas de estética. Criamos o site com um visual leve e direto, que mostra como as clientes marcam sozinhas pelo link da bio, 24 horas por dia.",
+      "O Agendio é uma agenda online para lash designers, designers de sobrancelha e clínicas de estética. Criei o site com um visual leve e direto, que mostra como as clientes marcam sozinhas pelo link da bio, 24 horas por dia.",
     link: "https://suagendio.com.br/",
     botao: "Ver o site",
     img: "/assets/projetos/agendio-site.jpg",
@@ -55,7 +55,7 @@ export const PROJETOS = {
     nome: "Volum",
     chip: "Landing page",
     texto:
-      "O Volum é um mixer de volume leve para Windows, com uma ilha no topo da tela para música, Pomodoro e lembretes. Criamos a landing page em preto e branco, com o mascote em pixel e uma demonstração que dá para testar na própria página.",
+      "O Volum é um mixer de volume leve para Windows, com uma ilha no topo da tela para música, Pomodoro e lembretes. Criei a landing page em preto e branco, com o mascote em pixel e uma demonstração que dá para testar na própria página.",
     link: "https://esdrasstm.github.io/Volum/",
     botao: "Ver o site",
     img: "/assets/projetos/volum-site.jpg",
@@ -76,7 +76,7 @@ export const DEPOIMENTOS = {
 
 /** Entra no fim do FAQ de todas as páginas de serviço (e na home). */
 export const FAQ_LOCAL = {
-  q: "Vocês atendem fora de Brasília?",
+  q: "Você atende fora de Brasília?",
   a: "Sim. A Reload fica em Brasília (DF) e atende empresas de todo o Brasil.",
 };
 
@@ -101,9 +101,9 @@ export const SERVICOS = [
     projetos: ["agi", "iteracao", "agendio"],
     depoimento: "agi",
     faq: [
-      { q: "Quanto custa um site institucional?", a: "Depende do tamanho do projeto. O que muda o valor é a quantidade de páginas, se os textos e as fotos já estão prontos, as funcionalidades e integrações, e se a empresa já tem domínio e hospedagem. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
-      { q: "Vocês cuidam do domínio e da hospedagem?", a: "Sim. Ajudamos a registrar ou apontar o domínio e a colocar o site no ar, e também cuidamos da migração quando você troca de hospedagem." },
-      { q: "O site vai aparecer no Google?", a: "Construímos o site com boas práticas de SEO, que ajudam o Google a entender e mostrar as suas páginas. A posição nos resultados também depende do conteúdo e da concorrência do seu mercado." },
+      { q: "Quanto custa um site institucional?", a: "Depende do tamanho do projeto. O que muda o valor é a quantidade de páginas, se os textos e as fotos já estão prontos, as funcionalidades e integrações, e se a empresa já tem domínio e hospedagem. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "Você cuida do domínio e da hospedagem?", a: "Sim. Ajudo a registrar ou apontar o domínio e a colocar o site no ar, e também cuido da migração quando você troca de hospedagem." },
+      { q: "O site vai aparecer no Google?", a: "Construo o site com boas práticas de SEO, que ajudam o Google a entender e mostrar as suas páginas. A posição nos resultados também depende do conteúdo e da concorrência do seu mercado." },
     ],
   },
   {
@@ -125,7 +125,7 @@ export const SERVICOS = [
     projetos: ["volum", "iteracao"],
     faq: [
       { q: "Qual a diferença entre landing page e site?", a: "O site apresenta a empresa inteira, com várias páginas. A landing page é uma página só, focada em uma oferta ou campanha e em uma única ação." },
-      { q: "Quanto custa uma landing page?", a: "Depende do que a página precisa ter. O que muda o valor é a quantidade de seções, se os textos e as fotos já estão prontos, e as integrações, como formulário, WhatsApp e ferramentas de anúncio. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "Quanto custa uma landing page?", a: "Depende do que a página precisa ter. O que muda o valor é a quantidade de seções, se os textos e as fotos já estão prontos, e as integrações, como formulário, WhatsApp e ferramentas de anúncio. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso." },
     ],
   },
   {
@@ -147,9 +147,9 @@ export const SERVICOS = [
     ],
     projetos: ["iteracao", "alger"],
     faq: [
-      { q: "Quanto custa uma identidade visual?", a: "Depende do que a sua marca precisa. O que muda o valor é ser uma marca nova ou um redesenho, e quais aplicações entram, como cartão de visita, papelaria e peças para redes sociais. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "Quanto custa uma identidade visual?", a: "Depende do que a sua marca precisa. O que muda o valor é ser uma marca nova ou um redesenho, e quais aplicações entram, como cartão de visita, papelaria e peças para redes sociais. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso." },
       { q: "O que está incluído na identidade visual?", a: "Logomarca (o logotipo), paleta de cores, tipografia e as aplicações combinadas no orçamento, como cartão de visita e peças para redes sociais." },
-      { q: "Vocês redesenham uma marca que já existe?", a: "Sim. Podemos modernizar a sua marca atual mantendo o que os clientes já reconhecem, ou criar uma nova do zero." },
+      { q: "Você redesenha uma marca que já existe?", a: "Sim. Posso modernizar a sua marca atual mantendo o que os clientes já reconhecem, ou criar uma nova do zero." },
     ],
   },
   {
@@ -170,8 +170,8 @@ export const SERVICOS = [
     ],
     projetos: [],
     faq: [
-      { q: "Vocês fazem a gestão das redes sociais?", a: "Nosso foco é o design das peças. Se você precisa de outros serviços para as redes, conte no formulário e combinamos o que faz sentido." },
-      { q: "Quais formatos vocês criam?", a: "Posts, carrosséis, stories e capas de destaque, no tamanho certo para cada rede." },
+      { q: "Você faz a gestão das redes sociais?", a: "Meu foco é o design das peças. Se você precisa de outros serviços para as redes, conte no formulário e combinamos o que faz sentido." },
+      { q: "Quais formatos você cria?", a: "Posts, carrosséis, stories e capas de destaque, no tamanho certo para cada rede." },
     ],
   },
   {
@@ -195,7 +195,7 @@ export const SERVICOS = [
     projetos: [],
     faq: [
       { q: "O que é o Google Meu Negócio?", a: "É a ficha gratuita da sua empresa no Google, hoje chamada de Perfil da Empresa. Ela aparece na busca e no Google Maps, com telefone, site, horário, fotos e avaliações." },
-      { q: "Quanto custa configurar o Google Meu Negócio?", a: "O perfil é gratuito no Google. O nosso serviço é a configuração, e o valor depende de como está o seu perfil hoje e do que precisa ser feito. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "Quanto custa configurar o Google Meu Negócio?", a: "O perfil é gratuito no Google. O meu serviço é a configuração, e o valor depende de como está o seu perfil hoje e do que precisa ser feito. Preencha o formulário e eu envio um orçamento personalizado em até 24h, sem compromisso." },
       { q: "Minha empresa vai aparecer em primeiro lugar no Google?", a: "Ninguém pode garantir isso. Um perfil completo ajuda o Google a entender e mostrar a sua empresa, mas a posição também depende da distância de quem busca, das avaliações e da concorrência." },
       { q: "Preciso ter um endereço aberto ao público?", a: "Não. Se você atende na casa ou na empresa do cliente, o perfil pode mostrar só a área atendida, sem exibir o endereço." },
     ],
@@ -220,7 +220,7 @@ export const SERVICOS = [
     depoimento: "agi",
     faq: [
       { q: "Por que fazer backup dos e-mails da empresa?", a: "Porque contratos, propostas e conversas com clientes costumam estar só no e-mail. Uma cópia de segurança evita perder esse histórico." },
-      { q: "Vocês migram os e-mails quando eu trocar de hospedagem?", a: "Sim. Fazemos o backup e a migração das caixas de e-mail para a nova hospedagem." },
+      { q: "Você migra os e-mails quando eu trocar de hospedagem?", a: "Sim. Faço o backup e a migração das caixas de e-mail para a nova hospedagem." },
     ],
   },
 ];
