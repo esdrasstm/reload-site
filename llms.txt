@@ -11,10 +11,10 @@
 
 ## Serviços
 
-- [Criação de sites](https://reloadestudios.com.br/criacao-de-sites/): Criação de sites institucionais em Brasília e para todo o Brasil: com o visual da sua marca, rápidos e feitos para aparecer no Google.
-- [Landing pages](https://reloadestudios.com.br/landing-page/): Landing pages em Brasília e para todo o Brasil: um objetivo claro, carregamento rápido e o visual da sua marca, prontas para seus anúncios.
-- [Identidade visual](https://reloadestudios.com.br/identidade-visual/): Identidade visual e logotipo em Brasília e para todo o Brasil: cores, tipografia e aplicações para sua marca ter o mesmo padrão em tudo.
-- [Design para redes sociais](https://reloadestudios.com.br/design-para-redes-sociais/): Design para redes sociais em Brasília e para todo o Brasil: posts, carrosséis, stories e capas no padrão visual da sua marca.
+- [Criação de sites](https://reloadestudios.com.br/criacao-de-sites/): Criação de sites para empresas em Brasília (DF) e em todo o Brasil: site profissional, rápido, com o visual da sua marca e feito para o Google.
+- [Landing pages](https://reloadestudios.com.br/landing-page/): Landing page profissional em Brasília e para todo o Brasil: pensada para conversão, rápida e com o visual da sua marca, pronta para seus anúncios.
+- [Identidade visual](https://reloadestudios.com.br/identidade-visual/): Criação de logomarca e identidade visual em Brasília e para todo o Brasil: logo, cores, tipografia e aplicações no mesmo padrão em tudo.
+- [Design para redes sociais](https://reloadestudios.com.br/design-para-redes-sociais/): Artes para Instagram e design para social media em Brasília e para todo o Brasil: posts, carrosséis, stories e capas no padrão da sua marca.
 - [Backup de e-mails](https://reloadestudios.com.br/backup-de-emails-corporativos/): Backup e migração de e-mails corporativos em Brasília e para todo o Brasil, sem perder mensagens importantes ao trocar de hospedagem.
 
 ## Projetos
@@ -23,16 +23,17 @@
 - Agência Iteração (Identidade visual e site): A Iteração é uma agência de estratégia e marketing. Criamos a identidade visual e o site da marca, com um visual sóbrio que traduz o lema da agência: Nós não adivinhamos. Nós iteramos. https://www.behance.net/gallery/243441573/Agencia-Iteracao
 - Alger (Identidade visual): A Alger trabalha com impressão 3D. A marca nasceu de uma forma geométrica que lembra um cubo em perspectiva e transmite volume, precisão e tecnologia. https://www.behance.net/gallery/235030623/Alger
 - Agendio (Site): O Agendio é uma agenda online para lash designers, designers de sobrancelha e clínicas de estética. Criamos o site com um visual leve e direto, que mostra como as clientes marcam sozinhas pelo link da bio, 24 horas por dia. https://suagendio.com.br/
-- Volum (Landing page): O Volum é um mixer de volume leve para Windows, que controla o som de cada aplicativo e do microfone direto da barra de tarefas. Criamos a landing page com o visual de vidro do app e uma demonstração que dá para testar na própria página. https://esdrasstm.github.io/Volum/
+- Volum (Landing page): O Volum é um mixer de volume leve para Windows, com uma ilha no topo da tela para música, Pomodoro e lembretes. Criamos a landing page em preto e branco, com o mascote em pixel e uma demonstração que dá para testar na própria página. https://esdrasstm.github.io/Volum/
 
 ## Perguntas frequentes
 
-- **Quanto custa um site institucional?** Depende da quantidade de páginas e das funcionalidades. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
+- **Quanto custa um site institucional?** Depende do tamanho do projeto. O que muda o valor é a quantidade de páginas, se os textos e as fotos já estão prontos, as funcionalidades e integrações, e se a empresa já tem domínio e hospedagem. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
 - **Vocês cuidam do domínio e da hospedagem?** Sim. Ajudamos a registrar ou apontar o domínio e a colocar o site no ar, e também cuidamos da migração quando você troca de hospedagem.
 - **O site vai aparecer no Google?** Construímos o site com boas práticas de SEO, que ajudam o Google a entender e mostrar as suas páginas. A posição nos resultados também depende do conteúdo e da concorrência do seu mercado.
 - **Qual a diferença entre landing page e site?** O site apresenta a empresa inteira, com várias páginas. A landing page é uma página só, focada em uma oferta ou campanha e em uma única ação.
-- **Quanto custa uma landing page?** Depende do conteúdo e das integrações. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
-- **O que está incluído na identidade visual?** Logotipo, paleta de cores, tipografia e as aplicações combinadas no orçamento, como cartão de visita e peças para redes sociais.
+- **Quanto custa uma landing page?** Depende do que a página precisa ter. O que muda o valor é a quantidade de seções, se os textos e as fotos já estão prontos, e as integrações, como formulário, WhatsApp e ferramentas de anúncio. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
+- **Quanto custa uma identidade visual?** Depende do que a sua marca precisa. O que muda o valor é ser uma marca nova ou um redesenho, e quais aplicações entram, como cartão de visita, papelaria e peças para redes sociais. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
+- **O que está incluído na identidade visual?** Logomarca (o logotipo), paleta de cores, tipografia e as aplicações combinadas no orçamento, como cartão de visita e peças para redes sociais.
 - **Vocês redesenham uma marca que já existe?** Sim. Podemos modernizar a sua marca atual mantendo o que os clientes já reconhecem, ou criar uma nova do zero.
 - **Vocês fazem a gestão das redes sociais?** Nosso foco é o design das peças. Se você precisa de outros serviços para as redes, conte no formulário e combinamos o que faz sentido.
 - **Quais formatos vocês criam?** Posts, carrosséis, stories e capas de destaque, no tamanho certo para cada rede.
@@ -42,6 +43,10 @@
 
 ## Blog
 
+- [Registro de marca no INPI: como proteger o nome e o logotipo da sua empresa](https://reloadestudios.com.br/blog/registro-de-marca-inpi/): Veja como fazer o registro de marca no INPI: quanto custa em 2026, passo a passo, tipos de marca e o que conferir antes de criar o logotipo.
+- [Como colocar meu site no Google: passo a passo para aparecer na busca](https://reloadestudios.com.br/blog/colocar-site-no-google/): Como colocar meu site no Google: use o Search Console, envie o sitemap e veja o que fazer se o site não aparece. Passo a passo e checklist grátis.
+- [Instagram para empresas: como usar o perfil para atrair clientes](https://reloadestudios.com.br/blog/instagram-para-empresas/): Instagram para empresas: como configurar o perfil, o que postar e como aparecer no Google para atrair clientes. Veja o passo a passo e o checklist.
+- [Black Friday para pequenas empresas: como se preparar em 2026](https://reloadestudios.com.br/blog/black-friday-pequenas-empresas/): Black Friday para pequenas empresas: como preparar ofertas, landing page, WhatsApp e as regras do CDC para vender bem em 27/11. Veja o checklist.
 - [E-mail corporativo com domínio próprio: como criar o da sua empresa](https://reloadestudios.com.br/blog/email-corporativo-dominio-proprio/): Veja como criar um e-mail corporativo com domínio próprio, quanto custa o .com.br e o que configurar para não cair no spam. Passo a passo e checklist.
 - [Site institucional ou landing page: qual a sua empresa precisa?](https://reloadestudios.com.br/blog/site-institucional-ou-landing-page/): Entenda a diferença entre site institucional e landing page, quando usar cada um e como os dois podem trabalhar juntos no marketing da sua empresa.
 - [Identidade visual: por que ela vai muito além do logotipo](https://reloadestudios.com.br/blog/identidade-visual-alem-do-logotipo/): Logotipo, cores, tipografia e aplicações: entenda o que forma uma identidade visual e por que ela faz sua marca ser reconhecida e lembrada.

@@ -23,7 +23,6 @@ const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const json = (o) => JSON.stringify(o, null, 2).replace(/</g, "\\u003c");
 
-const MARK = '<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 25 2, 55 2, 98 5"/></svg>';
 const ARROW = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PLUS = '<span class="faq__icon" aria-hidden="true"><svg class="is-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><svg class="is-remove" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14"/></svg></span>';
 
@@ -31,7 +30,7 @@ const PLUS = '<span class="faq__icon" aria-hidden="true"><svg class="is-add" vie
 function marcado(texto, destaque) {
   const i = texto.indexOf(destaque);
   if (i < 0) return esc(texto);
-  return `${esc(texto.slice(0, i))}<span class="mark mark--draw"><span class="mark__text">${esc(destaque)}</span>${MARK.replace("<path", '<path pathLength="1"')}</span>${esc(texto.slice(i + destaque.length))}`;
+  return `${esc(texto.slice(0, i))}<strong>${esc(destaque)}</strong>${esc(texto.slice(i + destaque.length))}`;
 }
 
 function schemas(s) {
@@ -111,11 +110,11 @@ function cabeca({ title, description, url, schemas, ogType = "website", image = 
 ${extra}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/css/style.css">
 <!-- Himetrica: análise de acessos (roda só no navegador) -->
 <script defer src="https://cdn.himetrica.com/tracker.js" data-api-key="hm_7613606fa86eb186c1381dbadf9408278639d9e807185be0"></script>
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("tema")==="claro")document.documentElement.dataset.tema="claro"}catch{}</script>
 ${schemas.map((o) => `<script type="application/ld+json">\n${json(o)}\n</script>`).join("\n")}
 </head>
 <body>
@@ -125,10 +124,12 @@ ${schemas.map((o) => `<script type="application/ld+json">\n${json(o)}\n</script>
   <a class="nav__logo" href="/" aria-label="Reload Estúdios, início"><img src="/assets/r-symbol.svg" alt=""></a>
   <nav class="nav__links" aria-label="Principal">
     <a href="/#projetos">PROJETOS</a>
-    <a href="/blog/">BLOG</a>
     <a href="/#duvidas">DÚVIDAS</a>
   </nav>
-  <a class="btn nav__cta" href="/#orcamento">CONTATO</a>
+  <div class="nav__fim">
+    <button class="nav__tema" id="tema" type="button" aria-label="Ativar modo claro"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button>
+    <a class="btn nav__cta" href="/#orcamento">CONTATO</a>
+  </div>
 </header>
 `;
 }
@@ -141,6 +142,7 @@ function fim() {
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
 <script src="/js/main.js"></script>
 </body>
 </html>
@@ -160,9 +162,9 @@ function pagina(s) {
       <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">${esc(s.rotulo)}</span></nav>
       <h1 class="hero__title" id="titulo">${marcado(s.h1, s.destaque)}</h1>
       <p class="hero__sub">${esc(s.subtitulo)}</p>
-      <p class="hero__local">Em Brasília (DF) e para todo o Brasil</p>
+      <p class="hero__local">${s.h1.includes("Brasília") ? "Atendemos empresas de todo o Brasil" : "Em Brasília (DF) e para todo o Brasil"}</p>
       <div class="hero__actions">
-        <a class="btn hero__cta" href="/#orcamento">Faça já seu orçamento</a>
+        <a class="btn hero__cta" href="/#orcamento">Pedir orçamento em 24h</a>
         <a class="btn btn--light hero__cta" href="https://wa.me/5561983586190" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       </div>
     </div>
@@ -179,7 +181,7 @@ ${s.beneficios.map((b) => `        <li class="benefit"><h3>${esc(b.titulo)}</h3>
 ${s.projetos.length ? `
   <section aria-labelledby="projetos-titulo">
     <div class="work-intro">
-      <h2 id="projetos-titulo">Projetos de <span class="work-intro__mark">${esc(s.rotulo.toLowerCase())}${MARK}</span></h2>
+      <h2 id="projetos-titulo">Projetos de <strong>${esc(s.rotulo.toLowerCase())}</strong></h2>
     </div>
     <div class="features">
       <div class="features__wrapper">
@@ -205,7 +207,7 @@ ${s.projetos.map(projetoCard).join("\n")}
     <div class="wrap">
       <div class="faq__layout">
         <div class="faq__intro">
-          <h2 id="duvidas-titulo">Dúvidas sobre <span class="mark"><span class="mark__text">${esc(s.rotulo.toLowerCase())}</span>${MARK}</span></h2>
+          <h2 id="duvidas-titulo">Dúvidas sobre <strong>${esc(s.rotulo.toLowerCase())}</strong></h2>
           <a class="btn btn--light" href="/#orcamento">Fale com a gente</a>
         </div>
         <div class="faq__list">
@@ -222,7 +224,7 @@ ${faqDe(s).map(({ q, a }) => `          <details class="faq__item">
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="wrap final__inner">
       <div class="final__intro">
-        <h2 id="cta-titulo">Pronto para <span class="mark"><span class="mark__text">elevar</span>${MARK}</span> sua marca?</h2>
+        <h2 id="cta-titulo">Vamos tirar o seu projeto <strong>do papel?</strong></h2>
         <p>Preencha o formulário e receba um orçamento personalizado em até 24h.</p>
         <a class="btn hero__cta" href="/#orcamento">Pedir orçamento</a>
       </div>
@@ -245,7 +247,7 @@ const FOOTER = `<footer>
     <div class="footer__grid">
       <div class="footer__col">
         <img class="footer__logo" src="/assets/logo.svg" alt="Reload">
-        <p class="footer__about">Somos uma agência criativa especializada em transformar ideias em experiências digitais memoráveis. Criamos soluções que conectam marcas aos seus públicos de forma autêntica e impactante.</p>
+        <p class="footer__about">Agência criativa em Brasília (DF). Criamos logomarcas, sites, landing pages e artes para redes sociais, e cuidamos do backup dos e-mails da sua empresa.</p>
       </div>
       <nav class="footer__col footer__col--services" aria-label="Serviços">
         <h3>SERVIÇOS</h3>

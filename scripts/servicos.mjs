@@ -10,8 +10,8 @@ export const PROJETOS = {
       "A AGI Engenharia buscava um site que transmitisse solidez e profissionalismo. Reformulamos toda a presença digital da empresa mantendo sua identidade visual e elevando o nível de credibilidade da marca.",
     link: "https://agiengenharia.com.br/",
     botao: "Ver o site",
-    img: "/assets/projetos/agi-notebook.webp",
-    alt: "Site da AGI Engenharia aberto em um notebook",
+    img: "/assets/projetos/agi-site.jpg",
+    alt: "Site da AGI Engenharia com o menu e a foto de uma obra da empresa",
     w: 2000,
     h: 1333,
   },
@@ -55,11 +55,11 @@ export const PROJETOS = {
     nome: "Volum",
     chip: "Landing page",
     texto:
-      "O Volum é um mixer de volume leve para Windows, que controla o som de cada aplicativo e do microfone direto da barra de tarefas. Criamos a landing page com o visual de vidro do app e uma demonstração que dá para testar na própria página.",
+      "O Volum é um mixer de volume leve para Windows, com uma ilha no topo da tela para música, Pomodoro e lembretes. Criamos a landing page em preto e branco, com o mascote em pixel e uma demonstração que dá para testar na própria página.",
     link: "https://esdrasstm.github.io/Volum/",
     botao: "Ver o site",
     img: "/assets/projetos/volum-site.jpg",
-    alt: "Landing page do Volum com o mixer de volume do Windows aberto",
+    alt: "Landing page do Volum com o mascote em pixel e o título O volume de cada app, a um clique",
     w: 2000,
     h: 1333,
   },
@@ -84,13 +84,13 @@ export const SERVICOS = [
   {
     slug: "criacao-de-sites",
     rotulo: "Criação de sites",
-    title: "Criação de sites profissionais em Brasília | Reload Estúdios",
+    title: "Criação de sites para empresas em Brasília | Reload Estúdios",
     description:
-      "Criação de sites institucionais em Brasília e para todo o Brasil: com o visual da sua marca, rápidos e feitos para aparecer no Google.",
-    h1: "Criação de sites profissionais",
-    destaque: "profissionais",
+      "Criação de sites para empresas em Brasília (DF) e em todo o Brasil: site profissional, rápido, com o visual da sua marca e feito para o Google.",
+    h1: "Criação de sites para empresas em Brasília",
+    destaque: "para empresas",
     subtitulo:
-      "Um site no mesmo padrão da sua marca, que passa confiança desde o primeiro acesso e leva o cliente até o contato.",
+      "Um site profissional, no mesmo padrão da sua marca, que passa confiança desde o primeiro acesso e leva o cliente até o contato.",
     servicoSchema: "Criação de sites",
     beneficios: [
       { titulo: "No padrão da sua marca", texto: "Cores, tipografia e tom de voz seguem a sua identidade visual, para o site parecer parte da empresa." },
@@ -101,7 +101,7 @@ export const SERVICOS = [
     projetos: ["agi", "iteracao", "agendio"],
     depoimento: "agi",
     faq: [
-      { q: "Quanto custa um site institucional?", a: "Depende da quantidade de páginas e das funcionalidades. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "Quanto custa um site institucional?", a: "Depende do tamanho do projeto. O que muda o valor é a quantidade de páginas, se os textos e as fotos já estão prontos, as funcionalidades e integrações, e se a empresa já tem domínio e hospedagem. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
       { q: "Vocês cuidam do domínio e da hospedagem?", a: "Sim. Ajudamos a registrar ou apontar o domínio e a colocar o site no ar, e também cuidamos da migração quando você troca de hospedagem." },
       { q: "O site vai aparecer no Google?", a: "Construímos o site com boas práticas de SEO, que ajudam o Google a entender e mostrar as suas páginas. A posição nos resultados também depende do conteúdo e da concorrência do seu mercado." },
     ],
@@ -111,11 +111,11 @@ export const SERVICOS = [
     rotulo: "Landing pages",
     title: "Criação de landing page em Brasília | Reload Estúdios",
     description:
-      "Landing pages em Brasília e para todo o Brasil: um objetivo claro, carregamento rápido e o visual da sua marca, prontas para seus anúncios.",
+      "Landing page profissional em Brasília e para todo o Brasil: pensada para conversão, rápida e com o visual da sua marca, pronta para seus anúncios.",
     h1: "Criação de landing pages",
     destaque: "landing pages",
     subtitulo:
-      "Uma página com um único objetivo: transformar a visita que veio do anúncio ou do link da bio em contato.",
+      "Uma landing page profissional, com um único objetivo: transformar a visita que veio do anúncio ou do link da bio em contato.",
     servicoSchema: "Criação de landing page",
     beneficios: [
       { titulo: "Um objetivo por página", texto: "Texto, imagens e botões guiam a visita para uma única ação: pedir orçamento, chamar no WhatsApp ou se cadastrar." },
@@ -125,17 +125,17 @@ export const SERVICOS = [
     projetos: ["volum", "iteracao"],
     faq: [
       { q: "Qual a diferença entre landing page e site?", a: "O site apresenta a empresa inteira, com várias páginas. A landing page é uma página só, focada em uma oferta ou campanha e em uma única ação." },
-      { q: "Quanto custa uma landing page?", a: "Depende do conteúdo e das integrações. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "Quanto custa uma landing page?", a: "Depende do que a página precisa ter. O que muda o valor é a quantidade de seções, se os textos e as fotos já estão prontos, e as integrações, como formulário, WhatsApp e ferramentas de anúncio. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
     ],
   },
   {
     slug: "identidade-visual",
     rotulo: "Identidade visual",
-    title: "Identidade visual e logotipo em Brasília | Reload Estúdios",
+    title: "Logomarca e identidade visual em Brasília | Reload Estúdios",
     description:
-      "Identidade visual e logotipo em Brasília e para todo o Brasil: cores, tipografia e aplicações para sua marca ter o mesmo padrão em tudo.",
-    h1: "Identidade visual e criação de logotipo",
-    destaque: "logotipo",
+      "Criação de logomarca e identidade visual em Brasília e para todo o Brasil: logo, cores, tipografia e aplicações no mesmo padrão em tudo.",
+    h1: "Criação de logomarca e identidade visual em Brasília",
+    destaque: "identidade visual",
     subtitulo:
       "Uma marca pensada para o seu negócio, com regras claras para ser aplicada do cartão de visita ao Instagram.",
     servicoSchema: "Identidade visual",
@@ -147,20 +147,21 @@ export const SERVICOS = [
     ],
     projetos: ["iteracao", "alger"],
     faq: [
-      { q: "O que está incluído na identidade visual?", a: "Logotipo, paleta de cores, tipografia e as aplicações combinadas no orçamento, como cartão de visita e peças para redes sociais." },
+      { q: "Quanto custa uma identidade visual?", a: "Depende do que a sua marca precisa. O que muda o valor é ser uma marca nova ou um redesenho, e quais aplicações entram, como cartão de visita, papelaria e peças para redes sociais. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "O que está incluído na identidade visual?", a: "Logomarca (o logotipo), paleta de cores, tipografia e as aplicações combinadas no orçamento, como cartão de visita e peças para redes sociais." },
       { q: "Vocês redesenham uma marca que já existe?", a: "Sim. Podemos modernizar a sua marca atual mantendo o que os clientes já reconhecem, ou criar uma nova do zero." },
     ],
   },
   {
     slug: "design-para-redes-sociais",
     rotulo: "Design para redes sociais",
-    title: "Design para redes sociais em Brasília | Reload Estúdios",
+    title: "Artes para Instagram e redes sociais | Reload Estúdios",
     description:
-      "Design para redes sociais em Brasília e para todo o Brasil: posts, carrosséis, stories e capas no padrão visual da sua marca.",
+      "Artes para Instagram e design para social media em Brasília e para todo o Brasil: posts, carrosséis, stories e capas no padrão da sua marca.",
     h1: "Design para redes sociais",
     destaque: "redes sociais",
     subtitulo:
-      "Posts, carrosséis e stories que deixam o seu perfil com cara de marca, e não de improviso.",
+      "Artes para Instagram e outras redes: posts, carrosséis e stories que deixam o seu perfil com cara de marca, e não de improviso.",
     servicoSchema: "Design para social media",
     beneficios: [
       { titulo: "Perfil consistente", texto: "Todas as peças seguem a sua identidade visual, para o feed ter unidade." },
