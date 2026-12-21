@@ -689,6 +689,18 @@
           "Olá! Recebi o seu pedido de orçamento na Reload Estúdios. Vou responder em até 24h, de segunda a sexta, das 9h às 18h. Se preferir, fale comigo no WhatsApp: (61) 98358-6190.",
       };
 
+      // Se o envio falhar, o cliente manda o mesmo pedido pelo WhatsApp, já escrito.
+      const pedido = [
+        "Olá! Quero um orçamento da Reload Estúdios.",
+        `Nome: ${dados.nome}`,
+        `E-mail: ${dados.email}`,
+        dados.telefone && `Telefone: ${dados.telefone}`,
+        dados.empresa && `Empresa: ${dados.empresa}`,
+        `Serviço: ${dados.servico}`,
+        `Mensagem: ${dados.mensagem}`,
+      ].filter(Boolean).join("\n");
+      const falhou = `O envio por e-mail está fora do ar agora. O seu pedido já está escrito: <a href="${WHATSAPP}?text=${encodeURIComponent(pedido)}" target="_blank" rel="noopener">enviar pelo WhatsApp</a>.`;
+
       button.disabled = true;
       button.textContent = "ENVIANDO...";
       mostra("enviando", "Enviando o seu pedido...");
@@ -698,14 +710,12 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(corpo),
+          signal: AbortSignal.timeout(15000), // serviço fora do ar: não deixa o cliente esperando
         });
         const json = await resposta.json().catch(() => ({}));
         // Antes da ativação o FormSubmit responde "needs Activation" e não entrega o pedido.
         if (/activat/i.test(json.message || "")) {
-          mostra(
-            "erro",
-            `O formulário está sendo ativado e o seu pedido não foi entregue. Enquanto isso, fale comigo pelo <a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>.`,
-          );
+          mostra("erro", falhou);
           return;
         }
         if (!resposta.ok || String(json.success) !== "true") throw new Error(json.message || `HTTP ${resposta.status}`);
@@ -715,10 +725,7 @@
         rastreia("orcamento_enviado", { servico: dados.servico });
       } catch (erro) {
         console.error("Falha no envio do formulário:", erro);
-        mostra(
-          "erro",
-          `Não foi possível enviar agora. Tente de novo em instantes ou fale comigo pelo <a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>.`,
-        );
+        mostra("erro", falhou);
       } finally {
         button.disabled = false;
         button.innerHTML = buttonHtml;
