@@ -78,7 +78,7 @@ function projetoCard(id) {
 }
 
 /** <head>, faixa de aviso e menu de todas as páginas geradas. */
-function cabeca({ title, description, url, schemas, ogType = "website", image = `${SITE}/assets/og.png`, imageAlt, extra = "" }) {
+function cabeca({ title, description, url, schemas, ogType = "website", image = `${SITE}/assets/og-reload.jpg`, imageAlt, extra = "" }) {
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -102,7 +102,7 @@ function cabeca({ title, description, url, schemas, ogType = "website", image = 
 <meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(imageAlt || "Reload Estúdios: identidade visual, site e redes sociais no mesmo padrão profissional")}">
+<meta property="og:image:alt" content="${esc(imageAlt || "Reload Estúdios: sites, marcas e redes sociais no mesmo padrão")}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -380,7 +380,7 @@ function paginaPost(p) {
       description: p.descricao,
       url,
       mainEntityOfPage: url,
-      image: p.capa ? `${SITE}${capaUrl(p)}` : `${SITE}/assets/og.png`,
+      image: p.capa ? `${SITE}${capaUrl(p)}` : `${SITE}/assets/og-reload.jpg`,
       datePublished: p.data,
       dateModified: atualizado,
       inLanguage: "pt-BR",
