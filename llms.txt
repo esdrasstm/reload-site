@@ -1,6 +1,6 @@
 # Reload Estúdios
 
-> Agência criativa em Brasília (DF) que cria sites institucionais, landing pages, identidade visual e design para redes sociais, e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
+> Agência criativa em Brasília (DF) que cria sites institucionais, landing pages, identidade visual e design para redes sociais, configura o Google Meu Negócio e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
 
 - Site: https://reloadestudios.com.br/
 - Cidade: Brasília, DF, Brasil (atende todo o Brasil)
@@ -15,6 +15,7 @@
 - [Landing pages](https://reloadestudios.com.br/landing-page/): Landing page profissional em Brasília e para todo o Brasil: pensada para conversão, rápida e com o visual da sua marca, pronta para seus anúncios.
 - [Identidade visual](https://reloadestudios.com.br/identidade-visual/): Criação de logomarca e identidade visual em Brasília e para todo o Brasil: logo, cores, tipografia e aplicações no mesmo padrão em tudo.
 - [Design para redes sociais](https://reloadestudios.com.br/design-para-redes-sociais/): Artes para Instagram e design para social media em Brasília e para todo o Brasil: posts, carrosséis, stories e capas no padrão da sua marca.
+- [Google Meu Negócio](https://reloadestudios.com.br/google-meu-negocio/): Configuração do Google Meu Negócio em Brasília e para todo o Brasil: o perfil da sua empresa completo no Google e no Google Maps.
 - [Backup de e-mails](https://reloadestudios.com.br/backup-de-emails-corporativos/): Backup e migração de e-mails corporativos em Brasília e para todo o Brasil, sem perder mensagens importantes ao trocar de hospedagem.
 
 ## Projetos
@@ -37,6 +38,10 @@
 - **Vocês redesenham uma marca que já existe?** Sim. Podemos modernizar a sua marca atual mantendo o que os clientes já reconhecem, ou criar uma nova do zero.
 - **Vocês fazem a gestão das redes sociais?** Nosso foco é o design das peças. Se você precisa de outros serviços para as redes, conte no formulário e combinamos o que faz sentido.
 - **Quais formatos vocês criam?** Posts, carrosséis, stories e capas de destaque, no tamanho certo para cada rede.
+- **O que é o Google Meu Negócio?** É a ficha gratuita da sua empresa no Google, hoje chamada de Perfil da Empresa. Ela aparece na busca e no Google Maps, com telefone, site, horário, fotos e avaliações.
+- **Quanto custa configurar o Google Meu Negócio?** O perfil é gratuito no Google. O nosso serviço é a configuração, e o valor depende de como está o seu perfil hoje e do que precisa ser feito. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso.
+- **Minha empresa vai aparecer em primeiro lugar no Google?** Ninguém pode garantir isso. Um perfil completo ajuda o Google a entender e mostrar a sua empresa, mas a posição também depende da distância de quem busca, das avaliações e da concorrência.
+- **Preciso ter um endereço aberto ao público?** Não. Se você atende na casa ou na empresa do cliente, o perfil pode mostrar só a área atendida, sem exibir o endereço.
 - **Por que fazer backup dos e-mails da empresa?** Porque contratos, propostas e conversas com clientes costumam estar só no e-mail. Uma cópia de segurança evita perder esse histórico.
 - **Vocês migram os e-mails quando eu trocar de hospedagem?** Sim. Fazemos o backup e a migração das caixas de e-mail para a nova hospedagem.
 - **Vocês atendem fora de Brasília?** Sim. A Reload fica em Brasília (DF) e atende empresas de todo o Brasil.

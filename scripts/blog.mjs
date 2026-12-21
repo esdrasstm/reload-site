@@ -555,7 +555,7 @@ export const POSTS = [
 
 <h2>O perfil e o site trabalham juntos</h2>
 <p>O perfil leva as pessoas até você, e o site é onde elas conhecem o seu trabalho com calma e decidem pedir um orçamento. Por isso vale ligar um ao outro: o endereço do site no perfil, e o perfil citado no site. Um site rápido, com as informações certas e no mesmo padrão da sua marca, fecha esse caminho.</p>
-<p>Se a sua empresa ainda não tem um site à altura do perfil, veja como funciona a <a href="/criacao-de-sites/">criação de sites</a> da Reload Estúdios.</p>
+<p>Prefere deixar o perfil com a gente? Conheça a <a href="/google-meu-negocio/">configuração do Google Meu Negócio</a>. E se a sua empresa ainda não tem um site à altura dele, veja como funciona a <a href="/criacao-de-sites/">criação de sites</a> da Reload Estúdios.</p>
 `,
   },
   {

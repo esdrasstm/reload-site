@@ -175,6 +175,32 @@ export const SERVICOS = [
     ],
   },
   {
+    slug: "google-meu-negocio",
+    rotulo: "Google Meu Negócio",
+    rotuloFrase: "o Google Meu Negócio",
+    title: "Google Meu Negócio em Brasília | Reload Estúdios",
+    description:
+      "Configuração do Google Meu Negócio em Brasília e para todo o Brasil: o perfil da sua empresa completo no Google e no Google Maps.",
+    h1: "Configuração do Google Meu Negócio em Brasília",
+    destaque: "Google Meu Negócio",
+    subtitulo:
+      "O perfil da sua empresa completo no Google e no Google Maps, com as informações certas para o cliente encontrar e chamar você.",
+    servicoSchema: "Configuração do Google Meu Negócio",
+    beneficios: [
+      { titulo: "Informações completas", texto: "Nome, categoria, telefone, site e horário de atendimento preenchidos do jeito certo." },
+      { titulo: "Endereço ou área atendida", texto: "Para quem recebe clientes no local e para quem vai até eles, sem mostrar o endereço." },
+      { titulo: "Com a cara da sua marca", texto: "Logo, capa e fotos no mesmo padrão do seu site e das suas redes sociais." },
+      { titulo: "Contato direto", texto: "Quem encontra a empresa na busca ou no mapa já pode ligar, abrir o site ou traçar a rota." },
+    ],
+    projetos: [],
+    faq: [
+      { q: "O que é o Google Meu Negócio?", a: "É a ficha gratuita da sua empresa no Google, hoje chamada de Perfil da Empresa. Ela aparece na busca e no Google Maps, com telefone, site, horário, fotos e avaliações." },
+      { q: "Quanto custa configurar o Google Meu Negócio?", a: "O perfil é gratuito no Google. O nosso serviço é a configuração, e o valor depende de como está o seu perfil hoje e do que precisa ser feito. Preencha o formulário e enviamos um orçamento personalizado em até 24h, sem compromisso." },
+      { q: "Minha empresa vai aparecer em primeiro lugar no Google?", a: "Ninguém pode garantir isso. Um perfil completo ajuda o Google a entender e mostrar a sua empresa, mas a posição também depende da distância de quem busca, das avaliações e da concorrência." },
+      { q: "Preciso ter um endereço aberto ao público?", a: "Não. Se você atende na casa ou na empresa do cliente, o perfil pode mostrar só a área atendida, sem exibir o endereço." },
+    ],
+  },
+  {
     slug: "backup-de-emails-corporativos",
     rotulo: "Backup de e-mails",
     title: "Backup de e-mails corporativos em Brasília | Reload Estúdios",

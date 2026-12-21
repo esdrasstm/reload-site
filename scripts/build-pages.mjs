@@ -207,7 +207,7 @@ ${s.projetos.map(projetoCard).join("\n")}
     <div class="wrap">
       <div class="faq__layout">
         <div class="faq__intro">
-          <h2 id="duvidas-titulo">Dúvidas sobre <strong>${esc(s.rotulo.toLowerCase())}</strong></h2>
+          <h2 id="duvidas-titulo">Dúvidas sobre <strong>${esc(s.rotuloFrase || s.rotulo.toLowerCase())}</strong></h2>
           <a class="btn btn--light" href="/#orcamento">Fale com a gente</a>
         </div>
         <div class="faq__list">
@@ -501,7 +501,7 @@ console.log(`sitemap.xml: ${urls.length} endereços`);
 // coisa. Só fatos do próprio site: nada de preço, prazo ou resultado.
 const llms = `# Reload Estúdios
 
-> Agência criativa em Brasília (DF) que cria sites institucionais, landing pages, identidade visual e design para redes sociais, e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
+> Agência criativa em Brasília (DF) que cria sites institucionais, landing pages, identidade visual e design para redes sociais, configura o Google Meu Negócio e faz backup e migração de e-mails corporativos, para empresas de todo o Brasil.
 
 - Site: ${SITE}/
 - Cidade: Brasília, DF, Brasil (atende todo o Brasil)
