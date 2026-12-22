@@ -29,6 +29,7 @@
   initCursor();
   initArte();
   initWhatsapp();
+  initTitulos();
 
   // Sem GSAP (CDN bloqueado) ou com movimento reduzido: mostra tudo parado.
   if (!hasGsap || reduced) return;
@@ -164,6 +165,7 @@
     const conta = cria("p", "vitrine__conta", nomes);
     const listaTipos = cria("ul", "vitrine__lista", tipos);
     const caixa = cria("div", "vitrine__textos", tipos);
+    const ficha = cria("div", "vitrine__ficha"); // celular: nomes e texto do projeto, embaixo da lente
     conta.setAttribute("aria-hidden", "true");
     listaTipos.setAttribute("aria-hidden", "true");
     itens.forEach((item, i) => {
@@ -171,11 +173,18 @@
       botao.type = "button";
       botao.textContent = textos[i].querySelector("h3").textContent;
       botao.addEventListener("click", () => {
-        if (rolagem) rolagem.scrollTo(item, { offset: (item.offsetHeight - innerHeight) / 2 });
-        else item.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+        const offset = item.offsetHeight / 2 - meio();
+        if (rolagem) rolagem.scrollTo(item, { offset });
+        else scrollTo({ top: item.getBoundingClientRect().top + scrollY + offset, behavior: reduced ? "auto" : "smooth" });
       });
       cria("li", "", listaTipos).textContent = textos[i].querySelector(".vitrine__tipo").textContent;
     });
+
+    // altura da tela em que o projeto fica no centro: no celular, o meio da lente
+    const filme = vitrine.querySelector(".vitrine__filme");
+    const meio = () => (vitrine.classList.contains("is-palco")
+      ? parseFloat(getComputedStyle(filme).paddingTop) + itens[0].offsetHeight / 2
+      : innerHeight / 2);
 
     let ativo = -1;
     const ativa = (n) => {
@@ -188,38 +197,53 @@
         linhas[0].firstElementChild.setAttribute("aria-current", String(i === n));
       });
       conta.textContent = `${String(n + 1).padStart(2, "0")} / ${String(itens.length).padStart(2, "0")}`;
+      // celular: o nome ativo encosta na esquerda, até a lista chegar ao fim
+      const fim = Math.min(0, nomes.clientWidth - listaNomes.offsetWidth);
+      listaNomes.style.setProperty("--x", `${Math.max(fim, -listaNomes.children[n].offsetLeft)}px`);
     };
     let pedido = 0;
     const mede = () => {
       pedido = 0;
-      const meio = innerHeight / 2;
+      const centro = meio();
       const distancias = itens.map((item) => {
         const r = item.getBoundingClientRect();
-        return Math.abs(r.top + r.height / 2 - meio);
+        return Math.abs(r.top + r.height / 2 - centro);
       });
       ativa(distancias.indexOf(Math.min(...distancias)));
     };
     const aoRolar = () => { pedido ||= requestAnimationFrame(mede); };
 
     const tela = matchMedia("(min-width: 1024px) and (min-height: 600px)");
+    const celular = matchMedia("(max-width: 1023px) and (min-height: 480px)");
     const monta = () => {
+      const palco = !tela.matches && celular.matches && !reduced;
       vitrine.classList.toggle("is-lateral", tela.matches);
-      if (tela.matches) {
-        vitrine.prepend(nomes);
-        vitrine.append(tipos);
+      vitrine.classList.toggle("is-palco", palco);
+      ativo = -1;
+      if (tela.matches || palco) {
+        if (palco) {
+          tipos.remove();
+          ficha.append(nomes, conta, caixa);
+          vitrine.append(ficha);
+        } else {
+          ficha.remove();
+          nomes.append(conta);
+          tipos.append(caixa);
+          vitrine.prepend(nomes);
+          vitrine.append(tipos);
+        }
         caixa.append(...textos);
         addEventListener("scroll", aoRolar, { passive: true });
         addEventListener("resize", aoRolar);
         mede();
       } else {
-        nomes.remove();
-        tipos.remove();
+        [nomes, tipos, ficha].forEach((el) => el.remove());
         itens.forEach((item, i) => item.append(textos[i]));
         removeEventListener("scroll", aoRolar);
         removeEventListener("resize", aoRolar);
       }
     };
-    tela.addEventListener("change", monta);
+    [tela, celular].forEach((m) => m.addEventListener("change", monta));
     monta();
   }
 
@@ -330,6 +354,9 @@
     const APAGADO = 0.78; // brilho dos projetos vizinhos (o ativo é 1)
     const luzes = itens.map(() => APAGADO);
 
+    const noPalco = () => vitrine.classList.contains("is-palco");
+    const ligada = () => noPalco() || vitrine.classList.contains("is-lateral");
+
     const carrega = async () => {
       if (carregando) return;
       carregando = true;
@@ -339,8 +366,8 @@
           await img.decode();
           // reduz e corta em 3:2 antes de subir: fica nítido e leve na placa de vídeo
           const c = document.createElement("canvas");
-          c.width = 1500;
-          c.height = 1000;
+          c.width = noPalco() ? 1050 : 1500;
+          c.height = c.width / 1.5;
           const escala = Math.max(c.width / img.naturalWidth, c.height / img.naturalHeight);
           const [l, a] = [img.naturalWidth * escala, img.naturalHeight * escala];
           const x = c.getContext("2d");
@@ -362,12 +389,17 @@
 
     const anda = () => {
       pedido = visivel ? requestAnimationFrame(anda) : 0;
-      if (!fotos || !vitrine.classList.contains("is-lateral")) return;
+      if (!fotos || !ligada()) return;
       const base = canvas.getBoundingClientRect();
       const caixas = itens.map((item) => item.getBoundingClientRect());
       if (!base.height) return;
 
-      const topo = caixas[0].top;
+      // no celular cada projeto ocupa mais rolagem do que a altura da imagem: dá tempo de ler o texto
+      const palco = noPalco();
+      const largura = palco ? imagens[0].parentElement.offsetWidth : caixas[0].width;
+      const altura = palco ? largura / 1.5 : caixas[0].height;
+      const centro = base.top + base.height / 2;
+      const topo = palco ? centro - ((centro - caixas[0].top) / caixas[0].height) * altura : caixas[0].top;
       const passo = anterior ? Math.min(60, Math.abs(topo - topoAntes)) : 0;
       topoAntes = topo;
       velocidade += (passo - velocidade) * 0.12;
@@ -380,7 +412,7 @@
 
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       const [W, H] = [Math.round(base.width * dpr), Math.round(base.height * dpr)];
-      const F = Math.round(caixas[0].width * dpr);
+      const F = Math.round(largura * dpr);
       const estado = [W, H, F, topo, base.top, velocidade.toFixed(2), luzes.map((l) => l.toFixed(3))].join();
       if (estado === anterior) return;
       anterior = estado;
@@ -402,8 +434,7 @@
       gl.useProgram(reto.p);
       gl.uniform3fv(reto.u.fundo, fundo);
       const n = itens.length;
-      const altura = caixas[0].height;
-      for (let i = -1; i <= n; i++) {
+      for (let i = -2; i <= n + 1; i++) {
         const y0 = (topo - base.top + i * altura) / base.height;
         const y1 = y0 + altura / base.height;
         if (y1 < 0 || y0 > 1) continue;
@@ -424,9 +455,9 @@
       gl.bindTexture(gl.TEXTURE_2D, filme);
       gl.uniform2f(lente.u.tela, W, H);
       gl.uniform1f(lente.u.meia, F / 2);
-      gl.uniform1f(lente.u.abre, Math.min(lateral * 0.95, F * 0.5));
+      gl.uniform1f(lente.u.abre, palco ? F * 0.5 : Math.min(lateral * 0.95, F * 0.5));
       gl.uniform1f(lente.u.forca, 0.55 + velocidade * 0.012);
-      gl.uniform2f(lente.u.some, limita(base.top), limita(innerHeight - base.bottom));
+      gl.uniform2f(lente.u.some, limita(base.top), palco ? 0.4 : limita(innerHeight - base.bottom));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
@@ -446,11 +477,11 @@
     new IntersectionObserver(([e]) => {
       visivel = e.isIntersecting;
       if (!visivel) return;
-      if (vitrine.classList.contains("is-lateral")) carrega();
+      if (ligada()) carrega();
       pedido ||= requestAnimationFrame(anda);
     }, { rootMargin: "100% 0px" }).observe(vitrine);
     // janela que cresce e passa para o modo de computador com a vitrine já na tela
-    addEventListener("resize", () => { if (visivel && vitrine.classList.contains("is-lateral")) carrega(); });
+    addEventListener("resize", () => { if (visivel && ligada()) carrega(); });
   }
 
   /* ---------- Cursor com o texto do link sobre as imagens da vitrine (só com mouse) ---------- */
@@ -489,7 +520,8 @@
         // vidro canelado: cada faixa vertical desloca a imagem de trás
         float faixas = max(10.0, 26.0 * min(1.0, razao));
         float f = fract(uv.x * faixas);
-        vec2 q = vec2((uv.x + (f - 0.5) * 0.07) * razao, uv.y);
+        float emPe = 1.0 - smoothstep(0.6, 1.0, razao); // 1 no celular
+        vec2 q = vec2((uv.x + (f - 0.5) * 0.07) * razao * (1.0 + emPe * 1.6), uv.y);
         float t = tempo * 0.12;
         q += 0.22 * vec2(sin(q.y * 3.1 + t * 1.7), cos(q.x * 2.3 - t * 1.3));
         q += 0.10 * vec2(sin(q.y * 6.3 - t * 2.1), cos(q.x * 5.1 + t));
@@ -498,7 +530,9 @@
         float brilho = pow(dobra, 16.0);
         // escuro no meio, onde fica o texto; aceso nas laterais
         float lado = smoothstep(0.16, 0.62, abs(uv.x - 0.5) * 1.25);
-        float forca = mix(0.10, 1.0, lado);
+        // tela em pé: o texto ocupa a largura toda, então a luz sobe do pé e desce do topo
+        lado = max(lado, emPe * smoothstep(0.16, 0.36, abs(uv.y - 0.6)));
+        float forca = mix(0.10 + emPe * 0.16, 1.0 + emPe * 0.25, lado);
         vec3 cor = fundo;
         cor += vec3(1.0, 0.18, 0.0) * luz * forca * 0.7;
         cor += vec3(1.0, 0.62, 0.42) * brilho * forca * lado * 0.28;
@@ -582,11 +616,29 @@
   }
 
   /* ---------- WhatsApp fixo: some enquanto o rodapé está na tela ---------- */
+  /* ---------- Toque: sem mouse não há hover, então as cores do título se separam quando ele entra na tela ---------- */
+  function initTitulos() {
+    if (reduced || !matchMedia("(hover: none)").matches) return;
+    const olho = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("separa");
+      olho.unobserve(e.target);
+    }), { rootMargin: "0px 0px -18% 0px", threshold: 0.6 });
+    document.querySelectorAll(".hero__title, .work-intro h2, .section-title, .faq__intro h2, .final__intro h2").forEach((el) => olho.observe(el));
+  }
   function initWhatsapp() {
     const botao = document.querySelector(".whatsapp-float");
     const rodape = document.querySelector("footer");
     if (!botao || !rodape) return;
-    new IntersectionObserver(([e]) => botao.classList.toggle("is-oculto", e.isIntersecting), { rootMargin: "0px 0px -76px 0px" }).observe(rodape);
+    const cobertos = new Set();
+    const esconde = (alvo, rootMargin, vale = () => true) => new IntersectionObserver(([e]) => {
+      cobertos[e.isIntersecting && vale() ? "add" : "delete"](alvo);
+      botao.classList.toggle("is-oculto", cobertos.size > 0);
+    }, { rootMargin }).observe(alvo);
+    esconde(rodape, "0px 0px -76px 0px");
+    // no celular o botão cobriria o texto do projeto, que fica no pé da tela
+    const vitrine = document.getElementById("vitrine");
+    if (vitrine) esconde(vitrine, "-80% 0px -22px 0px", () => vitrine.classList.contains("is-palco"));
   }
 
   /* ---------- Projetos: cards empilhados (mecânica do uxfol.io) ----------
