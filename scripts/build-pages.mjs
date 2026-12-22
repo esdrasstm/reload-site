@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { POSTS } from "./blog.mjs";
 import { DEPOIMENTOS, FAQ_LOCAL, PROJETOS, SERVICOS } from "./servicos.mjs";
+import { PRIVACIDADE } from "./privacidade.mjs";
 
 // Onde a Reload está e quem ela atende (vai para os dados estruturados).
 const ENDERECO = { "@type": "PostalAddress", addressLocality: "Brasília", addressRegion: "DF", addressCountry: "BR" };
@@ -259,10 +260,10 @@ ${SERVICOS.map((o) => `          <li><a href="/${o.slug}/">${esc(o.rotulo)}</a><
       <div class="footer__col footer__col--contact">
         <h3>CONTATO</h3>
         <ul class="footer__contacts">
-          <li><img src="/assets/ic-phone.svg" alt=""><div><small>Telefone</small>(61) 98358-6190</div></li>
-          <li><img src="/assets/ic-instagram.svg" alt=""><div><small>Instagram</small>@reloadestudio</div></li>
+          <li><img src="/assets/ic-phone.svg" alt=""><div><small>Telefone e WhatsApp</small><a href="https://wa.me/5561983586190" target="_blank" rel="noopener">(61) 98358-6190</a></div></li>
+          <li><img src="/assets/ic-instagram.svg" alt=""><div><small>Instagram</small><a href="https://instagram.com/reloadestudio" target="_blank" rel="noopener">@reloadestudio</a></div></li>
           <li><img src="/assets/ic-clock.svg" alt=""><div><small>Horário de Atendimento</small>Seg - Sex: 9h às 18h</div></li>
-          <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ff2e00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Google</small><a class="footer__maps" href="${PERFIL_GOOGLE}" target="_blank" rel="noopener">Ver perfil e avaliações</a></div></li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ff2e00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Google</small><a href="${PERFIL_GOOGLE}" target="_blank" rel="noopener">Ver perfil e avaliações</a></div></li>
         </ul>
       </div>
       <div class="footer__col footer__col--social">
@@ -271,9 +272,7 @@ ${SERVICOS.map((o) => `          <li><a href="/${o.slug}/">${esc(o.rotulo)}</a><
         <div class="socials">
           <a href="https://wa.me/5561983586190" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="/assets/s-whatsapp.svg" alt=""></a>
           <a href="https://instagram.com/reloadestudio" target="_blank" rel="noopener" aria-label="Instagram"><img src="/assets/s-instagram.svg" alt=""></a>
-          <a href="/#orcamento" aria-label="E-mail"><img src="/assets/s-mail.svg" alt=""></a>
-          <a href="#" aria-label="Behance"><img src="/assets/s-behance.svg" alt=""></a>
-          <a href="#" aria-label="Threads"><img src="/assets/s-threads.svg" alt=""></a>
+          <a href="/#orcamento" aria-label="Formulário de orçamento"><img src="/assets/s-mail.svg" alt=""></a>
         </div>
       </div>
     </div>
@@ -281,7 +280,7 @@ ${SERVICOS.map((o) => `          <li><a href="/${o.slug}/">${esc(o.rotulo)}</a><
   <div class="footer__bar">
     <div class="footer__grid">
       <img class="footer__logo" src="/assets/logo.svg" alt="Reload">
-      <p>© 2025 Reload Estúdios | Todos os direitos reservados. &nbsp;Política de Privacidade</p>
+      <p>© <span data-ano>2026</span> Reload Estúdios | Todos os direitos reservados. &nbsp;<a href="/politica-de-privacidade/">Política de Privacidade</a></p>
     </div>
   </div>
 </footer>`;
@@ -463,6 +462,42 @@ ${PUBLICADOS.map((p) => `  <item>
 `;
 }
 
+function paginaPrivacidade() {
+  const p = PRIVACIDADE;
+  const url = `${SITE}/${p.slug}/`;
+  const nome = "Política de Privacidade";
+  const schemas = [
+    { "@context": "https://schema.org", "@type": "WebPage", name: nome, description: p.descricao, url, inLanguage: "pt-BR", dateModified: p.atualizado, publisher: ORGANIZACAO },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: nome, item: url },
+      ],
+    },
+  ];
+  return `${cabeca({ title: `${nome} | Reload Estúdios`, description: p.descricao, url, schemas })}
+<main>
+  <article class="post" aria-labelledby="titulo">
+    <header class="post__head">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="post__head-inner">
+        <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">${nome}</span></nav>
+        <h1 class="post__title" id="titulo">${nome}</h1>
+        <p class="post__lead">${esc(p.lead)}</p>
+        <p class="post__meta"><span>Atualizada em <time datetime="${p.atualizado}">${dataBR(p.atualizado)}</time></span></p>
+      </div>
+    </header>
+    <div class="prose">
+${p.corpo.trim()}
+    </div>
+  </article>
+</main>
+
+${fim()}`;
+}
+
 /* ---------- Escrita dos arquivos ---------- */
 
 const escreve = (caminho, conteudo) => {
@@ -479,12 +514,14 @@ for (const p of POSTS.filter((p) => !p.publicado)) rmSync(join(ROOT, "blog", p.s
 escreve("blog/index.html", paginaBlog());
 for (const p of PUBLICADOS) escreve(`blog/${p.slug}/index.html`, paginaPost(p));
 escreve("blog/feed.xml", feed());
+escreve(`${PRIVACIDADE.slug}/index.html`, paginaPrivacidade());
 
 const urls = [
   { loc: `${SITE}/`, lastmod: HOJE, priority: "1.0" },
   ...SERVICOS.map((s) => ({ loc: `${SITE}/${s.slug}/`, lastmod: HOJE, priority: "0.9" })),
   { loc: `${SITE}/blog/`, lastmod: PUBLICADOS[0]?.data || HOJE, priority: "0.7" },
   ...PUBLICADOS.map((p) => ({ loc: urlPost(p), lastmod: p.atualizado || p.data, priority: "0.6" })),
+  { loc: `${SITE}/${PRIVACIDADE.slug}/`, lastmod: PRIVACIDADE.atualizado, priority: "0.2" },
 ];
 writeFileSync(
   join(ROOT, "sitemap.xml"),

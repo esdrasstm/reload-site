@@ -12,7 +12,7 @@ HTML, CSS e JavaScript puros, sem etapa de build no servidor. As animações usa
 
 ## Páginas de serviço, blog e sitemap
 
-O conteúdo das páginas de serviço fica em `scripts/servicos.mjs` (título, descrição, H1, benefícios, projetos, depoimento e perguntas). Os artigos do blog ficam em `scripts/blog.mjs` (título, título curto para o Google, descrição, categoria, data, serviço relacionado e o texto em HTML simples). Para tirar um artigo do ar sem apagar, use `publicado: false`.
+O conteúdo das páginas de serviço fica em `scripts/servicos.mjs` (título, descrição, H1, benefícios, projetos, depoimento e perguntas). Os artigos do blog ficam em `scripts/blog.mjs` (título, título curto para o Google, descrição, categoria, data, serviço relacionado e o texto em HTML simples). Para tirar um artigo do ar sem apagar, use `publicado: false`. A Política de Privacidade fica em `scripts/privacidade.mjs`: se mudar o serviço do formulário ou a análise de acessos, atualize o texto e a data.
 
 Depois de editar qualquer um dos dois, gere de novo e confira:
 

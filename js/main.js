@@ -30,6 +30,7 @@
   initArte();
   initWhatsapp();
   initTitulos();
+  document.querySelectorAll("[data-ano]").forEach((el) => { el.textContent = new Date().getFullYear(); }); // © do rodapé
 
   // Sem GSAP (CDN bloqueado) ou com movimento reduzido: mostra tudo parado.
   if (!hasGsap || reduced) return;
