@@ -693,17 +693,16 @@
     });
   }
 
-  /* ---------- Formulário de orçamento: envia por e-mail (FormSubmit) ----------
-     O pedido chega em ENVIO_PARA; o cliente recebe uma confirmação automática no
-     e-mail que digitou. No primeiro envio o FormSubmit manda um e-mail de ativação
-     para ENVIO_PARA: é só clicar no link uma vez. */
+  /* ---------- Formulário de orçamento: chega no meu e-mail ----------
+     O site manda o pedido para um script na minha conta Google, que me envia por e-mail
+     (scripts/formulario-whatsapp.gs) e está pronto para mandar também pelo WhatsApp. O cliente não sai da página nem abre nada. Se o
+     script não responder, aparece o link do WhatsApp com o pedido já escrito. */
   function initForm() {
     const form = document.getElementById("form-orcamento");
     const status = document.getElementById("form-status");
     if (!form) return; // páginas de serviço não têm formulário
 
-    const ENVIO_PARA = "esdras.dsgn@gmail.com";
-    const ENDPOINT = `https://formsubmit.co/ajax/${ENVIO_PARA}`;
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbwCurb7D_kFPiAWV29PAKkc1gtYB7tdSOjB7Q6MoBx58hrHt-2caTEUUYniDUAs3A3J/exec"; // app da Web do Apps Script; é público, não é senha
     const WHATSAPP = "https://wa.me/5561983586190";
     const button = form.querySelector(".form__submit");
     const buttonHtml = button.innerHTML;
@@ -727,20 +726,7 @@
 
       const dados = Object.fromEntries(new FormData(form));
       if (dados._honey) return; // campo-armadilha preenchido: robô
-
-      const corpo = {
-        Nome: dados.nome,
-        email: dados.email, // o FormSubmit usa este campo para o "responder" e para a confirmação
-        Telefone: dados.telefone || "Não informado",
-        Empresa: dados.empresa || "Não informada",
-        "Serviço de interesse": dados.servico,
-        Mensagem: dados.mensagem,
-        _subject: `Novo pedido de orçamento pelo site: ${dados.nome}`,
-        _template: "table",
-        _captcha: "false",
-        _autoresponse:
-          "Olá! Recebi o seu pedido de orçamento na Reload Estúdios. Vou responder em até 24h, de segunda a sexta, das 9h às 18h. Se preferir, fale comigo no WhatsApp: (61) 98358-6190.",
-      };
+      const { _honey, ...corpo } = dados;
 
       // Se o envio falhar, o cliente manda o mesmo pedido pelo WhatsApp, já escrito.
       const pedido = [
@@ -752,28 +738,24 @@
         `Serviço: ${dados.servico}`,
         `Mensagem: ${dados.mensagem}`,
       ].filter(Boolean).join("\n");
-      const falhou = `O envio por e-mail está fora do ar agora. O seu pedido já está escrito: <a href="${WHATSAPP}?text=${encodeURIComponent(pedido)}" target="_blank" rel="noopener">enviar pelo WhatsApp</a>.`;
+      const falhou = `O envio está fora do ar agora. O seu pedido já está escrito: <a href="${WHATSAPP}?text=${encodeURIComponent(pedido)}" target="_blank" rel="noopener">enviar pelo WhatsApp</a>.`;
 
       button.disabled = true;
       button.textContent = "ENVIANDO...";
       mostra("enviando", "Enviando o seu pedido...");
 
       try {
+        if (!ENDPOINT) throw new Error("falta o endereço do script");
+        // texto simples, sem cabeçalho extra: o Apps Script não aceita a consulta prévia do navegador
         const resposta = await fetch(ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(corpo),
-          signal: AbortSignal.timeout(15000), // serviço fora do ar: não deixa o cliente esperando
+          signal: AbortSignal.timeout(20000), // serviço fora do ar: não deixa o cliente esperando
         });
         const json = await resposta.json().catch(() => ({}));
-        // Antes da ativação o FormSubmit responde "needs Activation" e não entrega o pedido.
-        if (/activat/i.test(json.message || "")) {
-          mostra("erro", falhou);
-          return;
-        }
         if (!resposta.ok || String(json.success) !== "true") throw new Error(json.message || `HTTP ${resposta.status}`);
         form.reset();
-        mostra("ok", "Pedido enviado! Enviei uma confirmação para o seu e-mail e respondo em até 24h.");
+        mostra("ok", "Pedido enviado! Respondo em até 24h, de segunda a sexta, das 9h às 18h.");
         // só o serviço escolhido: nome, e-mail e mensagem do cliente não vão para a análise
         rastreia("orcamento_enviado", { servico: dados.servico });
       } catch (erro) {
