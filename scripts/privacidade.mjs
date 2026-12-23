@@ -15,7 +15,7 @@ export const PRIVACIDADE = {
 
 <h2>O que eu recebo quando você pede um orçamento</h2>
 <p>O formulário pede nome, e-mail, serviço de interesse e mensagem. Telefone e empresa são opcionais. Uso esses dados para entender o pedido, enviar o orçamento e conversar sobre o projeto.</p>
-<p>O pedido chega no meu e-mail. Se o envio falhar, o site monta uma mensagem de WhatsApp com o que você escreveu. Ela só é enviada se você tocar em enviar.</p>
+<p>O pedido chega no meu e-mail, e você recebe uma confirmação automática no endereço que informou. Se o envio falhar, o site monta uma mensagem de WhatsApp com o que você escreveu. Ela só é enviada se você tocar em enviar.</p>
 <p>A base legal é o seu próprio pedido: preciso desses dados para preparar a proposta que você solicitou (art. 7º, inciso V, da LGPD).</p>
 
 <h2>O que o site registra da visita</h2>

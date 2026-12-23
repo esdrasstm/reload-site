@@ -755,7 +755,8 @@
         const json = await resposta.json().catch(() => ({}));
         if (!resposta.ok || String(json.success) !== "true") throw new Error(json.message || `HTTP ${resposta.status}`);
         form.reset();
-        mostra("ok", "Pedido enviado! Respondo em até 24h, de segunda a sexta, das 9h às 18h.");
+        const prazo = "Respondo em até 24h, de segunda a sexta, das 9h às 18h.";
+        mostra("ok", `Pedido enviado! ${json.confirmacao ? "Mandei uma confirmação para o seu e-mail. " : ""}${prazo}`);
         // só o serviço escolhido: nome, e-mail e mensagem do cliente não vão para a análise
         rastreia("orcamento_enviado", { servico: dados.servico });
       } catch (erro) {
