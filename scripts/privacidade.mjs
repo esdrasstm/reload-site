@@ -42,6 +42,7 @@ export const PRIVACIDADE = {
 <p>Alguns serviços de fora fazem o site funcionar e recebem só o necessário para isso:</p>
 <ul>
   <li><strong>Google:</strong> o formulário passa por um programa na minha conta Google, o meu e-mail é do Gmail e as fontes do site vêm do Google Fonts.</li>
+  <li><strong>Resend:</strong> envia a confirmação automática. Recebe o seu e-mail, o seu primeiro nome e o serviço escolhido, e guarda o registro do envio por até 30 dias.</li>
   <li><strong>WhatsApp:</strong> quando conversamos por lá.</li>
   <li><strong>Himetrica:</strong> a análise de acessos. Veja a <a href="https://himetrica.com/privacy" target="_blank" rel="noopener">política da Himetrica</a>.</li>
   <li><strong>GitHub Pages, cdnjs e jsDelivr:</strong> hospedam o site e os arquivos das animações. Como todo servidor, recebem o seu endereço IP para entregar a página.</li>

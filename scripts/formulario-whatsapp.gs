@@ -5,6 +5,8 @@
 //
 // Nenhuma senha fica aqui. Elas vão em Configurações do projeto > Propriedades do script:
 //   EMAIL_COPIA    e-mail que recebe os pedidos
+//   RESEND_CHAVE   opcional: chave do Resend. Com ela, a confirmação sai de REMETENTE, no domínio da
+//                  Reload, e não do Gmail: é o que mais ajuda a não cair no spam
 //   META_TOKEN     opcional: token permanente do usuário do sistema, na Meta
 //   META_NUMERO    opcional: identificação do número que envia (Phone number ID, só dígitos)
 //   WHATSAPP_PARA  opcional: número que recebe os pedidos, só dígitos, com 55 e DDD
@@ -87,6 +89,7 @@ function mandarCopia(p, falha) {
         linkDoCliente(p) ? "\nResponder no WhatsApp: " + linkDoCliente(p) : "",
         falha ? "\n---\nO WhatsApp recusou o envio (" + falha + ")." : "",
       ].join("\n"),
+      htmlBody: htmlPedido(p, falha),
     });
     return true;
   } catch (erro) {
@@ -144,7 +147,8 @@ function responder(success, message, confirmacao) {
 /* ---------- Confirmação para o cliente ---------- */
 
 const SITE = "https://reloadestudios.com.br";
-const ZAP = "https://wa.me/5561983586190?text=" + encodeURIComponent("Olá! Acabei de enviar um pedido de orçamento pelo site.");
+const REMETENTE = "Reload Estúdios <contato@reloadestudios.com.br>";
+const ZAP = "https://wa.me/5561983586190";
 const SERVICOS = ["Criação de Sites", "Landing Pages", "Identidade Visual", "Design para Social Media", "Google Meu Negócio", "Backup de E-mails corporativos"];
 const PRAZO = "Vou ler com calma e responder em até 24h, de segunda a sexta, das 9h às 18h.";
 const DICA = "Se quiser adiantar, responda este e-mail com referências de que você gosta, fotos ou a logomarca que já usa.";
@@ -152,12 +156,11 @@ const DICA = "Se quiser adiantar, responda este e-mail com referências de que v
 // Se a confirmação falhar, o pedido continua valendo: ele já chegou para mim.
 function confirmar(p) {
   try {
-    if (MailApp.getRemainingDailyQuota() < 20) return false; // a cota do dia é primeiro dos pedidos
     // Uma por endereço a cada 6 horas: ninguém usa o formulário para encher a caixa de outra pessoa.
     const cache = CacheService.getScriptCache();
     const chave = "confirmacao:" + p.email.toLowerCase();
     if (cache.get(chave)) return false;
-    enviarConfirmacao(p);
+    if (!enviarConfirmacao(p)) return false;
     cache.put(chave, "1", 21600);
     return true;
   } catch (erro) {
@@ -166,22 +169,44 @@ function confirmar(p) {
   }
 }
 
+// Devolve por onde saiu ("domínio" ou "Gmail"), ou vazio se não saiu.
 function enviarConfirmacao(p) {
   const nome = primeiroNome(p.nome);
   const servico = SERVICOS.includes(p.servico) ? p.servico : "";
-  const quando = Utilities.formatDate(new Date(), "America/Sao_Paulo", "dd/MM/yyyy 'às' HH'h'mm");
-  MailApp.sendEmail({
-    to: p.email,
-    name: "Reload Estúdios",
-    subject: "Recebi o seu pedido de orçamento",
-    body: [
-      "Recebi o seu pedido" + (nome ? ", " + nome : "") + ".", "", PRAZO, "",
-      (servico ? "Serviço: " + servico + "\n" : "") + "Enviado em: " + quando, "", DICA, "",
-      "Falar no WhatsApp: " + ZAP, "", "Esdras Tomé", "Reload Estúdios", SITE, "",
-      "Você recebeu este e-mail porque pediu um orçamento no site. Se não foi você, pode ignorar.",
-    ].join("\n"),
-    htmlBody: htmlConfirmacao(nome, servico, quando),
-  });
+  const quando = agora();
+  const assunto = "Recebi o seu pedido de orçamento";
+  const texto = [
+    "Recebi o seu pedido" + (nome ? ", " + nome : "") + ".", "", PRAZO, "",
+    (servico ? "Serviço: " + servico + "\n" : "") + "Enviado em: " + quando, "", DICA, "",
+    "Falar no WhatsApp: " + ZAP, "", "Esdras Tomé", "Reload Estúdios", SITE, "",
+    "Você recebeu este e-mail porque pediu um orçamento no site. Se não foi você, pode ignorar.",
+  ].join("\n");
+  const html = htmlConfirmacao(nome, servico, quando);
+
+  if (pelaResend(p.email, assunto, texto, html)) return "domínio";
+  if (MailApp.getRemainingDailyQuota() < 20) return ""; // a cota do dia é primeiro dos pedidos
+  MailApp.sendEmail({ to: p.email, name: "Reload Estúdios", subject: assunto, body: texto, htmlBody: html });
+  return "Gmail";
+}
+
+function pelaResend(para, assunto, texto, html) {
+  const cfg = PropertiesService.getScriptProperties();
+  const chave = cfg.getProperty("RESEND_CHAVE");
+  if (!chave) return false;
+  try {
+    const r = UrlFetchApp.fetch("https://api.resend.com/emails", {
+      method: "post",
+      contentType: "application/json",
+      headers: { Authorization: "Bearer " + chave },
+      muteHttpExceptions: true,
+      payload: JSON.stringify({ from: REMETENTE, to: [para], reply_to: cfg.getProperty("EMAIL_COPIA"), subject: assunto, text: texto, html }),
+    });
+    if (r.getResponseCode() === 200) return true;
+    console.error("Resend " + r.getResponseCode() + ": " + r.getContentText().slice(0, 300).replace(/\S+@\S+/g, "(e-mail)"));
+  } catch (erro) {
+    console.error("Resend: " + erro);
+  }
+  return false;
 }
 
 // Só o primeiro nome, e só se parecer um nome. O texto que a pessoa digita não volta no e-mail:
@@ -193,19 +218,80 @@ function primeiroNome(texto) {
   return todoIgual ? nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase() : nome;
 }
 
-// Tabelas e estilo em cada elemento: é o que Gmail e Outlook entendem.
+function agora() {
+  return Utilities.formatDate(new Date(), "America/Sao_Paulo", "dd/MM/yyyy 'às' HH'h'mm");
+}
+
+/* ---------- Visual dos e-mails ----------
+   Tabelas e estilo em cada elemento: é o que Gmail e Outlook entendem. Nada fica escondido no
+   código, porque texto escondido leva o e-mail para o spam. */
+
+const LETRA = "font-family:Sora,'Segoe UI',Helvetica,Arial,sans-serif;";
+const MONO = "font-family:'DM Mono',Consolas,'Courier New',monospace;";
+
 function htmlConfirmacao(nome, servico, quando) {
-  const letra = "font-family:Sora,'Segoe UI',Helvetica,Arial,sans-serif;";
-  const mono = "font-family:'DM Mono',Consolas,'Courier New',monospace;";
-  const linha = (rotulo, valor) =>
-    '<tr><td style="' + mono + 'padding:16px 12px 16px 0;border-top:1px solid #2e2e2e;font-size:13px;line-height:20px;color:#9a9a9a;" width="120">' + rotulo + "</td>" +
-    '<td style="' + letra + 'padding:16px 0;border-top:1px solid #2e2e2e;font-size:15px;line-height:20px;color:#f4f4f4;">' + valor + "</td></tr>";
-  const link = (href, texto) => '<a href="' + href + '" style="color:#9a9a9a;text-decoration:underline;">' + texto + "</a>";
+  return moldura("Recebi o seu pedido de orçamento",
+    titulo("Recebi o seu pedido" + (nome ? "," : "."), nome && nome + ".") +
+    paragrafo(PRAZO, "20px 0 32px") +
+    tabela([["Serviço", servico], ["Enviado em", quando]]) +
+    paragrafo(DICA, "32px 0") +
+    botao(ZAP, "Falar no WhatsApp") +
+    `<p style="${LETRA}margin:40px 0 0;font-size:16px;line-height:24px;color:#f4f4f4;">Esdras Tomé<br><span style="font-size:14px;color:#9a9a9a;">Reload Estúdios, Brasília (DF)</span></p>`,
+    link(SITE, "reloadestudios.com.br") + " &nbsp;&nbsp; " + link(SITE + "/politica-de-privacidade/", "Privacidade") +
+    "<br><br>Você recebeu este e-mail porque pediu um orçamento no site. Se não foi você, pode ignorar.");
+}
+
+function htmlPedido(p, falha) {
+  const zap = linkDoCliente(p);
+  const nome = primeiroNome(p.nome);
+  const ola = "Olá" + (nome ? ", " + nome : "") + "! Aqui é Esdras, da Reload Estúdios. Recebi o seu pedido de orçamento pelo site.";
+  const mail = "mailto:" + encodeURIComponent(p.email).replace("%40", "@") + "?subject=" + encodeURIComponent("O seu pedido de orçamento na Reload Estúdios");
+  return moldura("Pedido de orçamento",
+    titulo("Novo pedido de", seguro(p.nome) + ".") +
+    '<div style="height:28px;line-height:28px;font-size:1px;">&nbsp;</div>' +
+    tabela([["Serviço", seguro(p.servico)], ["Telefone", seguro(p.telefone)], ["E-mail", link(mail, seguro(p.email), "#f4f4f4")], ["Empresa", seguro(p.empresa)], ["Enviado em", agora()]]) +
+    `<p style="${MONO}margin:32px 0 10px;font-size:13px;line-height:20px;color:#9a9a9a;">Mensagem</p>` +
+    paragrafo(seguro(p.mensagem).replace(/\r?\n/g, "<br>"), "0 0 32px") +
+    (zap ? botao(zap + "?text=" + encodeURIComponent(ola), "Responder no WhatsApp") : botao(mail, "Responder por e-mail")),
+    (falha ? "O WhatsApp recusou o aviso automático (" + seguro(falha) + ").<br><br>" : "") +
+    "Pedido enviado pelo formulário do site. O botão Responder do seu e-mail também vai direto para o cliente.");
+}
+
+// O que a pessoa digitou aparece como texto, nunca como código.
+function seguro(texto) {
+  return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function titulo(leve, forte) {
+  return `<h1 class="titulo" style="${LETRA}margin:0;font-size:36px;line-height:44px;font-weight:300;letter-spacing:-0.5px;color:#f4f4f4;">${leve}${forte ? ' <strong style="font-weight:600;">' + forte + "</strong>" : ""}</h1>`;
+}
+
+function paragrafo(texto, margem) {
+  return `<p style="${LETRA}margin:${margem};font-size:16px;line-height:26px;color:#c9c9c9;word-break:break-word;">${texto}</p>`;
+}
+
+function link(href, texto, cor) {
+  return `<a href="${href}" style="color:${cor || "#9a9a9a"};text-decoration:underline;">${texto}</a>`;
+}
+
+function botao(href, texto) {
+  return `<table role="presentation" class="botao" cellpadding="0" cellspacing="0" border="0"><tr><td class="botao" bgcolor="#ff2e00" style="border-radius:8px;background:#ff2e00;"><a href="${href}" style="${LETRA}display:inline-block;padding:16px 28px;font-size:16px;line-height:20px;font-weight:600;color:#f4f4f4;text-decoration:none;">${texto}</a></td></tr></table>`;
+}
+
+function tabela(linhas) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #2e2e2e;">' +
+    linhas.filter(([, valor]) => valor).map(([rotulo, valor]) =>
+      `<tr><td width="112" valign="top" style="${MONO}padding:16px 12px 16px 0;border-top:1px solid #2e2e2e;font-size:13px;line-height:20px;color:#9a9a9a;">${rotulo}</td>` +
+      `<td style="${LETRA}padding:16px 0;border-top:1px solid #2e2e2e;font-size:15px;line-height:20px;color:#f4f4f4;word-break:break-word;">${valor}</td></tr>`).join("") +
+    "</table>";
+}
+
+function moldura(assunto, corpo, rodape) {
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">
-<title>Recebi o seu pedido de orçamento</title>
+<title>${assunto}</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono&family=Sora:wght@300;400;600&display=swap");
 :root { color-scheme: dark; }
@@ -217,27 +303,11 @@ function htmlConfirmacao(nome, servico, quando) {
 }
 </style></head>
 <body style="margin:0;padding:0;background:#0c0c0c;">
-<div style="display:none;max-height:0;overflow:hidden;color:#0c0c0c;">Respondo em até 24h, de segunda a sexta, das 9h às 18h.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0c0c0c" style="background:#0c0c0c;"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
-<tr><td><a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/assets/email-topo.jpg" width="600" alt="Reload Estúdios" style="${letra}display:block;width:100%;height:auto;border:0;font-size:24px;line-height:80px;font-weight:600;color:#f4f4f4;text-align:center;"></a></td></tr>
-<tr><td class="margem" style="padding:16px 40px 0;">
-<h1 class="titulo" style="${letra}margin:0;font-size:36px;line-height:44px;font-weight:300;letter-spacing:-0.5px;color:#f4f4f4;">Recebi o seu pedido${nome ? ', <strong style="font-weight:600;">' + nome + ".</strong>" : "."}</h1>
-<p style="${letra}margin:20px 0 32px;font-size:16px;line-height:26px;color:#c9c9c9;">${PRAZO}</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #2e2e2e;">
-${servico ? linha("Serviço", servico) : ""}${linha("Enviado em", quando)}
-</table>
-<p style="${letra}margin:32px 0;font-size:16px;line-height:26px;color:#c9c9c9;">${DICA}</p>
-<table role="presentation" class="botao" cellpadding="0" cellspacing="0" border="0"><tr><td class="botao" bgcolor="#ff2e00" style="border-radius:8px;background:#ff2e00;">
-<a href="${ZAP}" style="${letra}display:inline-block;padding:16px 28px;font-size:16px;line-height:20px;font-weight:600;color:#f4f4f4;text-decoration:none;">Falar no WhatsApp</a>
-</td></tr></table>
-<p style="${letra}margin:40px 0 0;font-size:16px;line-height:24px;color:#f4f4f4;">Esdras Tomé<br><span style="font-size:14px;color:#9a9a9a;">Reload Estúdios, Brasília (DF)</span></p>
-</td></tr>
-<tr><td class="margem" style="padding:40px 40px 48px;">
-<p style="${letra}margin:0;padding-top:24px;border-top:1px solid #2e2e2e;font-size:13px;line-height:21px;color:#9a9a9a;">
-${link(SITE, "reloadestudios.com.br")} &nbsp;&nbsp; ${link("https://instagram.com/reloadestudio", "Instagram")} &nbsp;&nbsp; ${link(SITE + "/politica-de-privacidade/", "Privacidade")}<br><br>
-Você recebeu este e-mail porque pediu um orçamento no site. Se não foi você, pode ignorar.</p>
-</td></tr>
+<tr><td><img src="${SITE}/assets/email-topo.jpg" width="600" alt="Reload Estúdios" style="${LETRA}display:block;width:100%;height:auto;border:0;font-size:24px;line-height:80px;font-weight:600;color:#f4f4f4;text-align:center;"></td></tr>
+<tr><td class="margem" style="padding:16px 40px 0;">${corpo}</td></tr>
+<tr><td class="margem" style="padding:40px 40px 48px;"><p style="${LETRA}margin:0;padding-top:24px;border-top:1px solid #2e2e2e;font-size:13px;line-height:21px;color:#9a9a9a;">${rodape}</p></td></tr>
 </table></td></tr></table>
 </body></html>`;
 }
@@ -253,6 +323,6 @@ function testar() {
     console.log(falha ? "WhatsApp NÃO FOI: " + falha : "WhatsApp: a Meta aceitou o envio. Confira se chegou.");
   }
   console.log(mandarCopia(p, "") ? "Pedido enviado para o seu e-mail." : "O pedido NÃO FOI para o seu e-mail.");
-  enviarConfirmacao(p);
-  console.log("Confirmação do cliente enviada para o seu e-mail.");
+  const via = enviarConfirmacao(p);
+  console.log(via ? "Confirmação do cliente enviada para o seu e-mail, pelo " + via + "." : "A confirmação do cliente NÃO FOI.");
 }
